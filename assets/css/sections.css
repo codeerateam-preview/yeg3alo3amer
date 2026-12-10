@@ -406,6 +406,7 @@
   align-items: center;
   gap: 0.5rem;
   align-self: start;
+  justify-self: start;
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
   font-size: var(--step--1);
