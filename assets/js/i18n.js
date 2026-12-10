@@ -3,6 +3,8 @@
    Arabic is the default and the source text; English mirrors it exactly.
    ========================================================================== */
 
+import { CONTACT, HOURS } from "./data.js?v=b12101506";
+
 const DICT = {
   ar: {
     "meta.title": "يجعلو عامر | Yeg3alo 3amer — مطعم شرقي ومشويات في شارع الهرم",
@@ -38,7 +40,7 @@ const DICT = {
     "hero.text": "مشويات على الفحم، طواجن على النار، وأكل شرقي بيتعمل كل يوم في مطبخنا. تعال قابلنا في شارع الهرم، أو اطلب ووصّلك.",
     "hero.ctaMenu": "شوف المنيو",
     "hero.rating": "4.8 من 5 · 1,250 تقييم",
-    "hero.hours": "من 12 الظهر لـ 1 صباحًا · الجمعة لـ 2",
+    "hero.hours": "يوميًا من {open} لـ {close} · الجمعة من {friOpen} لـ {friClose}",
     "hero.address": "شارع الهرم، الجيزة",
     "hero.imageAlt": "سفرة مصرية فيها مشويات وأرز وسلطات",
 
@@ -52,7 +54,7 @@ const DICT = {
     "about.point3Title": "أسعار مكتوبة في المنيو",
     "about.point3Text": " — كل صنف بسعره قدامك، من غير مفاجآت في الحساب.",
     "about.imageAlt": "صالة المطعم من جوه",
-    "about.caption": "صالتنا في شارع الهرم، من 12 الظهر لـ 1 صباحًا.",
+    "about.caption": "صالتنا في شارع الهرم، من {open} لـ {close}.",
 
     "menu.eyebrow": "المنيو",
     "menu.title": "كل الأصناف بالأسعار",
@@ -80,9 +82,9 @@ const DICT = {
     "why.item2Title": "منيو بأسعار واضحة",
     "why.item2Text": "كل صنف مكتوب بسعره على الموقع وفي المطعم.",
     "why.item3Title": "طلب مباشر على واتساب",
-    "why.item3Text": "ابعت طلبك على 01012345678 وإحنا نجهزه.",
+    "why.item3Text": "ابعت طلبك على {phone} وإحنا نجهزه.",
     "why.item4Title": "شغالين كل يوم",
-    "why.item4Text": "من 12 الظهر لـ 1 صباحًا، والجمعة من 2 الظهر لـ 2 صباحًا.",
+    "why.item4Text": "من {open} لـ {close}، والجمعة من {friOpen} لـ {friClose}.",
 
     "gallery.eyebrow": "المعرض",
     "gallery.title": "من المطبخ والصالة",
@@ -169,7 +171,7 @@ const DICT = {
     "hero.text": "Charcoal grills, tagines off the fire and oriental dishes cooked in our kitchen every day. Come and see us on Haram Street, or order and we will bring it over.",
     "hero.ctaMenu": "See the menu",
     "hero.rating": "4.8 out of 5 · 1,250 reviews",
-    "hero.hours": "Noon to 1 AM · Friday until 2 AM",
+    "hero.hours": "Every day {open} to {close} · Friday {friOpen} to {friClose}",
     "hero.address": "Haram Street, Giza",
     "hero.imageAlt": "An Egyptian table with grills, rice and salads",
 
@@ -183,7 +185,7 @@ const DICT = {
     "about.point3Title": "Prices written on the menu",
     "about.point3Text": " — every dish is priced in front of you, with no surprises on the bill.",
     "about.imageAlt": "The restaurant dining room",
-    "about.caption": "Our dining room on Haram Street, noon to 1 AM.",
+    "about.caption": "Our dining room on Haram Street, {open} to {close}.",
 
     "menu.eyebrow": "Menu",
     "menu.title": "Every dish, with prices",
@@ -211,9 +213,9 @@ const DICT = {
     "why.item2Title": "A menu with clear prices",
     "why.item2Text": "Every dish is priced on the site and in the restaurant.",
     "why.item3Title": "Order directly on WhatsApp",
-    "why.item3Text": "Send your order to 01012345678 and we will prepare it.",
+    "why.item3Text": "Send your order to {phone} and we will prepare it.",
     "why.item4Title": "Open every day",
-    "why.item4Text": "Noon to 1 AM, and Friday from 2 PM to 2 AM.",
+    "why.item4Text": "{open} to {close}, and Friday {friOpen} to {friClose}.",
 
     "gallery.eyebrow": "Gallery",
     "gallery.title": "From the kitchen and the room",
@@ -276,8 +278,44 @@ export function getLang() {
   return currentLang;
 }
 
+/* Times and the phone number live in data.js. Copy refers to them by token so
+   the page can never drift from the data it renders. */
+const CLOCK = {
+  ar: (time) => {
+    const [hours, minutes] = time.split(":").map(Number);
+    const total = hours * 60 + minutes;
+    if (total === 720) return "12 الظهر";
+    const hour = hours % 12 === 0 ? 12 : hours % 12;
+    const tail = minutes ? `:${String(minutes).padStart(2, "0")}` : "";
+    if (total < 720) return `${hour}${tail} بعد منتصف الليل`;
+    if (total < 1080) return `${hour}${tail} بعد الظهر`;
+    return `${hour}${tail} مساءً`;
+  },
+  en: (time) => {
+    const [hours, minutes] = time.split(":").map(Number);
+    if (hours === 12 && minutes === 0) return "noon";
+    const hour = hours % 12 === 0 ? 12 : hours % 12;
+    if (!minutes) return `${hour} ${hours < 12 ? "AM" : "PM"}`;
+    return `${hour}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
+  },
+};
+
+function copyTokens() {
+  const clock = CLOCK[currentLang] ?? CLOCK.ar;
+  return {
+    open: clock(HOURS.weekdays.open),
+    close: clock(HOURS.weekdays.close),
+    friOpen: clock(HOURS.friday.open),
+    friClose: clock(HOURS.friday.close),
+    phone: CONTACT.phoneDisplay,
+  };
+}
+
 export function t(key) {
-  return DICT[currentLang][key] ?? DICT.ar[key] ?? key;
+  const text = DICT[currentLang][key] ?? DICT.ar[key] ?? key;
+  if (!text.includes("{")) return text;
+  const tokens = copyTokens();
+  return text.replace(/\{(\w+)\}/g, (match, name) => tokens[name] ?? match);
 }
 
 export function onChange(listener) {

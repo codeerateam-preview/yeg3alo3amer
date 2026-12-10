@@ -32,6 +32,7 @@
   --border: rgba(36, 32, 28, 0.12);
   --border-strong: rgba(36, 32, 28, 0.24);
   --accent: var(--gold-500);
+  --accent-text: #7d5a2b; /* 5.8:1 on --bg, 5.1:1 on --bg-soft: AA at 13px bold */
   --accent-contrast: var(--brown-900);
   --accent-soft: rgba(182, 138, 82, 0.14);
   --wine: var(--wine-700);
@@ -88,6 +89,7 @@
   --border: rgba(233, 220, 198, 0.14);
   --border-strong: rgba(233, 220, 198, 0.3);
   --accent: var(--gold-300);
+  --accent-text: var(--gold-300);
   --accent-contrast: #1d1813;
   --accent-soft: rgba(211, 177, 132, 0.16);
   --wine: #b3776a;

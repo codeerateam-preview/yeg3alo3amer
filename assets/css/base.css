@@ -85,8 +85,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section--soft { background: var(--bg-soft); }
 
 .section--dark {
-  background: var(--bg-inverse);
-  color: var(--text-inverse);
+  /* The band stays dark in both themes, so everything inside it reads from a
+     fixed palette instead of the theme tokens that flip in dark mode. */
+  --bg: var(--brown-900);
+  --bg-soft: var(--brown-800);
+  --bg-elevated: var(--brown-800);
+  --text: #f2e9da;
+  --text-muted: rgba(233, 220, 198, 0.82);
+  --border: rgba(233, 220, 198, 0.16);
+  --border-strong: rgba(233, 220, 198, 0.3);
+  --accent: var(--gold-300);
+  --accent-text: var(--gold-300);
+  background: var(--bg);
+  color: var(--text);
 }
 
 .section-head {
@@ -108,7 +119,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--space-3);
 }
 
@@ -131,7 +142,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   max-width: 60ch;
 }
 
-.section--dark .section-lead { color: rgba(233, 220, 198, 0.78); }
+.section--dark .section-lead { color: var(--text-muted); }
 
 .visually-hidden {
   position: absolute !important;

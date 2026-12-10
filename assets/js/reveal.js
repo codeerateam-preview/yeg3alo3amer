@@ -23,5 +23,7 @@ export function initReveal() {
     { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
   );
 
+  /* A language switch re-renders some sections; drop the old targets first. */
+  observer.disconnect();
   document.querySelectorAll("[data-reveal]:not(.is-visible)").forEach((el) => observer.observe(el));
 }

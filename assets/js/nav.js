@@ -2,6 +2,8 @@
    Navigation — sticky header state, mobile drawer, active section, back to top
    ========================================================================== */
 
+import { t } from "./i18n.js?v=b12101506";
+
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
 export function initHeader() {
@@ -10,6 +12,14 @@ export function initHeader() {
   const onScroll = () => header.classList.toggle("is-stuck", window.scrollY > 8);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+/** Keep the menu button's label in step with the drawer and the language. */
+export function refreshNavLabel() {
+  const drawer = document.getElementById("mobileNav");
+  const openBtn = document.getElementById("navToggle");
+  if (!drawer || !openBtn) return;
+  openBtn.setAttribute("aria-label", t(drawer.classList.contains("is-open") ? "nav.close" : "nav.open"));
 }
 
 export function initMobileNav() {
@@ -25,6 +35,7 @@ export function initMobileNav() {
     drawer.classList.add("is-open");
     document.body.classList.add("is-locked");
     openBtn.setAttribute("aria-expanded", "true");
+    openBtn.setAttribute("aria-label", t("nav.close"));
     const first = drawer.querySelector(FOCUSABLE);
     if (first) first.focus();
   };
@@ -33,6 +44,7 @@ export function initMobileNav() {
     drawer.classList.remove("is-open");
     document.body.classList.remove("is-locked");
     openBtn.setAttribute("aria-expanded", "false");
+    openBtn.setAttribute("aria-label", t("nav.open"));
     if (lastFocus instanceof HTMLElement) lastFocus.focus();
   };
 

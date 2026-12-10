@@ -7,6 +7,7 @@
 /* The single source for every contact link on the page. */
 export const CONTACT = {
   phone: "+201012345678",
+  phoneDisplay: "01012345678",
   whatsapp: "201012345678",
   email: "info@yeg3alo3amer.com",
   mapsQuery: "شارع الهرم الجيزة",
