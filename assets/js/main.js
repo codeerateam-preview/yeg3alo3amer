@@ -2,15 +2,15 @@
    Entry point — wires the modules together.
    ========================================================================== */
 
-import { CONTACT } from "./data.js?v=r12104000";
-import { initLang, onChange, t } from "./i18n.js?v=r12104000";
-import { initTheme, refreshThemeLabel } from "./theme.js?v=r12104000";
-import { renderMenu } from "./menu.js?v=r12104000";
-import { refreshHoursStatus, renderComponents } from "./components.js?v=r12104000";
-import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12104000";
-import { initReveal } from "./reveal.js?v=r12104000";
-import { initCharacter } from "./character.js?v=r12104000";
-import { initFloats } from "./floats.js?v=r12104000";
+import { CONTACT } from "./data.js?v=r12104200";
+import { initLang, onChange, t } from "./i18n.js?v=r12104200";
+import { initTheme, refreshThemeLabel } from "./theme.js?v=r12104200";
+import { renderMenu } from "./menu.js?v=r12104200";
+import { refreshHoursStatus, renderComponents } from "./components.js?v=r12104200";
+import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12104200";
+import { initReveal } from "./reveal.js?v=r12104200";
+import { initCharacter } from "./character.js?v=r12104200";
+import { initFloats } from "./floats.js?v=r12104200";
 
 /* Every contact link is built from CONTACT, so the number lives in one place. */
 function applyContactLinks() {

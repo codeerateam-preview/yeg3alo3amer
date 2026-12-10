@@ -2,9 +2,9 @@
    Components — featured dishes, offers, reviews and opening hours
    ========================================================================== */
 
-import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=r12104000";
-import { getLang, t } from "./i18n.js?v=r12104000";
-import { isOpenNow } from "./hours.js?v=r12104000";
+import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=r12104200";
+import { getLang, t } from "./i18n.js?v=r12104200";
+import { isOpenNow } from "./hours.js?v=r12104200";
 
 const lang = () => getLang();
 const pick = (item, ar, en) => (lang() === "ar" ? item[ar] : item[en]);
@@ -25,6 +25,7 @@ function renderFeatured() {
     const article = document.createElement("article");
     article.className = "card";
     article.dataset.reveal = "";
+    article.dataset.fabAvoid = "";
     article.style.setProperty("--reveal-delay", `${index * 70}ms`);
     article.innerHTML = `
       <div class="card__media">
@@ -74,7 +75,7 @@ function renderOffers() {
         </div>
         <p class="offer__desc">${pick(offer, "descAr", "descEn")}</p>
         <ul class="offer__list">${items}</ul>
-        <div class="offer__foot" data-fab-avoid>
+        <div class="offer__foot">
           <p class="offer__price">${was}<span class="offer__amount">${offer.price}</span><span class="offer__currency">${t("offer.currency")}</span></p>
           <a class="btn btn--sm" href="#" data-wa-link data-wa-offer="${escapeAttribute(orderText)}">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>${t("offer.order")}</span>
