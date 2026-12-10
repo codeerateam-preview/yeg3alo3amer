@@ -3,15 +3,30 @@
    ========================================================================== */
 
 .hero__character {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-end;
 }
 
+/* A soft pool of shade behind the figure so it stays readable over the photo. */
+.hero__character::before {
+  content: "";
+  position: absolute;
+  inset: auto 50% -6% auto;
+  translate: 50% 0;
+  width: 132%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(18, 14, 10, 0.6), rgba(18, 14, 10, 0) 68%);
+  z-index: -1;
+  pointer-events: none;
+}
+
 .amr {
   position: relative;
   display: block;
-  width: clamp(170px, 40vw, 240px);
+  width: clamp(190px, 30vw, 290px);
   padding: 0;
   border: 0;
   background: none;
@@ -41,8 +56,8 @@
   50% { transform: translateY(-6px); }
 }
 
-.amr__arm { transform-origin: 200px 196px; transition: transform 320ms var(--ease); }
-.amr__tray { transform-origin: 232px 138px; transition: transform 320ms var(--ease); }
+.amr__arm { transform-origin: 196px 198px; transition: transform 320ms var(--ease); }
+.amr__tray { transform-origin: 250px 168px; transition: transform 320ms var(--ease); }
 .amr__steam { animation: amr-steam 3.6s ease-in-out infinite; }
 .amr__steam--b { animation-delay: 0.7s; }
 .amr__steam--c { animation-delay: 1.4s; }
@@ -106,7 +121,7 @@
 .amr__tag span { color: rgba(233, 220, 198, 0.75); }
 
 @media (max-width: 900px) {
-  .amr { width: clamp(150px, 44vw, 200px); }
+  .amr { width: clamp(160px, 46vw, 215px); }
   .amr__bubble { font-size: 0.82rem; }
 }
 
