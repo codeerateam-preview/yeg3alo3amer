@@ -110,3 +110,34 @@ descriptive image `alt` text, and reduced-motion support.
 Phone and WhatsApp are `01012345678`, email `info@yeg3alo3amer.com`, address
 شارع الهرم، الجيزة. The map button opens a Google Maps search for the street, so no API
 key or third-party embed is needed.
+
+## Deploy
+
+The site is static and served by GitHub Pages from the repository root.
+
+```bash
+node bump.mjs <build-id>   # stamps ?v=<build-id> on every internal asset URL
+node tests/hours.test.mjs  # 38 checks over the opening-hours logic
+git add -A && git commit -m "..." && git push
+```
+
+`bump.mjs` exists because GitHub Pages serves assets with a ten minute cache.
+Without the stamp a visitor can hold the previous `main.js` while the HTML that
+imports it is already new, and the page dies on a missing export.
+
+## Where the business facts live
+
+- `assets/js/data.js` holds `HOURS`, `CONTACT`, `DISHES`, `OFFERS`, `REVIEWS`.
+- Page copy never retypes a time or a phone number: `i18n.js` resolves
+  `{open}`, `{close}`, `{friOpen}`, `{friClose}` and `{phone}` from that file.
+- `assets/js/hours.js` is the only place that reads a clock. `components.js`
+  renders the labels and asks `isOpenNow()` for the badge.
+
+## Known limits of the preview
+
+- `canonical`, `hreflang`, `og:url`, `sitemap.xml` and `robots.txt` all point at
+  the preview host `codeerateam-preview.github.io`; they must change with the
+  domain on go-live.
+- `tests/` and this README are published with the site because Pages serves the
+  repository root. They are harmless but not part of the page.
+- The reviews, prices and phone number are demo data supplied by the owner.

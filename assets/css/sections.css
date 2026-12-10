@@ -39,6 +39,8 @@
   background: var(--hero-scrim);
 }
 
+.hero .eyebrow { color: var(--gold-300); }
+
 .hero__inner {
   padding-block: clamp(4.5rem, 12vw, 8.5rem);
   max-width: 44rem;

@@ -2,8 +2,8 @@
    Menu — category tabs and dish rows rendered from data.js
    ========================================================================== */
 
-import { CATEGORIES, DISHES } from "./data.js?v=b12101506";
-import { getLang, t } from "./i18n.js?v=b12101506";
+import { CATEGORIES, DISHES } from "./data.js?v=b12101508";
+import { getLang, t } from "./i18n.js?v=b12101508";
 
 const state = { filter: "all" };
 
@@ -91,8 +91,16 @@ function renderCount() {
   const shown = state.filter === "all"
     ? DISHES.length
     : DISHES.filter((dish) => dish.category === state.filter).length;
-  const template = shown === 1 ? t("menu.countOne") : t("menu.count");
-  count.textContent = template.replace("%n", shown);
+  count.textContent = dishCountLabel(shown).replace("%n", shown);
+}
+
+/* Arabic counts in fives: 0, 1, 2, 3-10 and 11+. */
+function dishCountLabel(n) {
+  if (n === 0) return t("menu.countZero");
+  if (n === 1) return t("menu.countOne");
+  if (n === 2) return t("menu.countTwo");
+  if (n <= 10) return t("menu.countFew");
+  return t("menu.count");
 }
 
 export function renderMenu() {

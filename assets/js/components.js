@@ -2,9 +2,9 @@
    Components — featured dishes, offers, reviews and opening hours
    ========================================================================== */
 
-import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=b12101506";
-import { getLang, t } from "./i18n.js?v=b12101506";
-import { isOpenNow } from "./hours.js?v=b12101506";
+import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=b12101508";
+import { getLang, t } from "./i18n.js?v=b12101508";
+import { isOpenNow } from "./hours.js?v=b12101508";
 
 const lang = () => getLang();
 const pick = (item, ar, en) => (lang() === "ar" ? item[ar] : item[en]);

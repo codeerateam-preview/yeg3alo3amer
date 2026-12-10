@@ -3,7 +3,7 @@
    Arabic is the default and the source text; English mirrors it exactly.
    ========================================================================== */
 
-import { CONTACT, HOURS } from "./data.js?v=b12101506";
+import { CONTACT, HOURS } from "./data.js?v=b12101508";
 
 const DICT = {
   ar: {
@@ -62,7 +62,10 @@ const DICT = {
     "menu.tabsLabel": "أقسام المنيو",
     "menu.all": "كل الأصناف",
     "menu.count": "%n صنفًا في المنيو",
+    "menu.countFew": "%n أصناف في المنيو",
+    "menu.countTwo": "صنفين في المنيو",
     "menu.countOne": "صنف واحد",
+    "menu.countZero": "لا توجد أصناف",
     "menu.empty": "مفيش أصناف في القسم ده.",
     "menu.currency": "ج.م",
 
@@ -193,7 +196,10 @@ const DICT = {
     "menu.tabsLabel": "Menu sections",
     "menu.all": "All dishes",
     "menu.count": "%n dishes on the menu",
+    "menu.countFew": "%n dishes on the menu",
+    "menu.countTwo": "%n dishes on the menu",
     "menu.countOne": "1 dish",
+    "menu.countZero": "No dishes",
     "menu.empty": "No dishes in this section.",
     "menu.currency": "EGP",
 
