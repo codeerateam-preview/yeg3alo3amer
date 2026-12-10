@@ -1,11 +1,17 @@
 /* ==========================================================================
    Floating controls (WhatsApp, back to top).
-   They sit in a corner of the viewport, so a card's own action row can slide
-   underneath them. Whenever that happens the floating control steps out of
-   the way, so it never covers a price or an order button.
+   They sit in a corner of the viewport, so an offer card can slide underneath
+   them. Whenever that happens the floating control steps aside, so it never
+   covers a card, its price or its order button.
+
+   The check is throttled with timers rather than requestAnimationFrame: a
+   backgrounded tab pauses animation frames, and a paused frame would leave
+   the guard stuck. Timers still fire, so the state always settles.
    ========================================================================== */
 
 const SAFE_GAP = 14;
+const THROTTLE_MS = 80;
+const SETTLE_MS = 110;
 
 function clashes(a, b) {
   return !(
@@ -20,13 +26,13 @@ export function initFloats() {
   const floats = [...document.querySelectorAll(".wa-float, .to-top")];
   if (!floats.length) return;
 
-  let frame = 0;
+  let lastRun = 0;
+  let settle = 0;
 
   const check = () => {
-    frame = 0;
     const boxes = [...document.querySelectorAll("[data-fab-avoid]")]
       .map((el) => el.getBoundingClientRect())
-      .filter((r) => r.width > 0 && r.height > 0);
+      .filter((rect) => rect.width > 0 && rect.height > 0);
 
     floats.forEach((el) => {
       const own = el.getBoundingClientRect();
@@ -36,8 +42,16 @@ export function initFloats() {
   };
 
   const schedule = () => {
-    if (frame) return;
-    frame = window.requestAnimationFrame(check);
+    const now = Date.now();
+    if (now - lastRun > THROTTLE_MS) {
+      lastRun = now;
+      check();
+    }
+    window.clearTimeout(settle);
+    settle = window.setTimeout(() => {
+      lastRun = Date.now();
+      check();
+    }, SETTLE_MS);
   };
 
   window.addEventListener("scroll", schedule, { passive: true });
