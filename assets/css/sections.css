@@ -57,6 +57,10 @@
   color: #fdf8ef;
 }
 
+/* The hero headline is the biggest Arabic type on the page: give the lines
+   room for their dots and hamzas instead of the Latin 1.08. */
+html[lang="ar"] .hero__title { line-height: 1.38; }
+
 .hero__title em {
   font-style: normal;
   color: var(--gold-300);
@@ -189,19 +193,83 @@
 .offers-grid {
   display: grid;
   gap: clamp(1rem, 2.4vw, 1.75rem);
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  align-items: stretch;
 }
 
 .offer {
   position: relative;
-  display: grid;
-  gap: 0.75rem;
-  padding: clamp(1.5rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
   border-radius: var(--radius-lg);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
+  overflow: hidden;
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
+
+.offer__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--brown-900);
+}
+
+.offer__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.offer__badge {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--gold-300);
+  color: var(--brown-900);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.offer__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: clamp(1.1rem, 2.6vw, 1.6rem);
+}
+
+.offer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border);
+}
+
+.offer__foot .btn { min-height: 44px; }
+
+@media (max-width: 560px) {
+  .offer__foot { flex-direction: column; align-items: stretch; }
+  .offer__foot .btn { width: 100%; justify-content: center; }
+}
+
+.offer__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.offer__amount { font-size: clamp(1.7rem, 3.4vw, 2.1rem); font-weight: 800; color: var(--text); }
+.offer__currency { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+.offer__was { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; }
+
+.offer--featured .offer__amount { color: var(--gold-300); }
+.offer--featured .offer__currency { color: rgba(233, 220, 198, 0.75); }
+.offer--featured .offer__foot { border-top-color: rgba(233, 220, 198, 0.22); }
 
 .offer:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 

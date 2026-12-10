@@ -20,6 +20,8 @@ body {
   font-size: var(--step-0);
   line-height: 1.75;
   text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
@@ -41,6 +43,23 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
+
+/* Arabic carries its dots, hamzas and marks above and below the letters, so
+   the Latin defaults crowd the glyphs. Taller lines, no tracking (tracking
+   breaks the joins), and a little room above and below every heading so
+   nothing gets clipped. */
+html[lang="ar"] body { line-height: 1.9; }
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  line-height: 1.45;
+  letter-spacing: 0;
+  padding-block: 0.06em;
+}
+
+html[lang="ar"] .brand-name { line-height: 1.4; }
 
 p { margin: 0; }
 
@@ -115,6 +134,13 @@ p, li, dd, .section-lead, .card__text { text-wrap: pretty; }
 .section-head--center {
   margin-inline: auto;
   text-align: center;
+}
+
+html[lang="ar"] .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .eyebrow {

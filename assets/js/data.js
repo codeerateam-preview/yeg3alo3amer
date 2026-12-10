@@ -57,6 +57,10 @@ export const OFFERS = [
     descEn: "The meal that puts four people around one table.",
     itemsAr: ["ميكس جريل", "أرز شرقي", "سلطات"],
     itemsEn: ["Mixed grill", "Oriental rice", "Salads"],
+    price: 899,
+    image: "assets/img/offer-family.jpg",
+    imageAltAr: "سفرة مشويات كبيرة عليها ميكس جريل وأرز وسلطات",
+    imageAltEn: "A large grill spread with mixed grill, rice and salads",
   },
   {
     id: "friends",
@@ -69,6 +73,10 @@ export const OFFERS = [
     descEn: "Good for a quick sitting with a friend.",
     itemsAr: ["2 ميكس جريل", "2 مشروب"],
     itemsEn: ["2 mixed grills", "2 drinks"],
+    price: 699,
+    image: "assets/img/offer-friends.jpg",
+    imageAltAr: "طبق ميكس جريل مشوي على الفحم",
+    imageAltEn: "A charcoal-grilled mixed grill platter",
   },
   {
     id: "lunch",
@@ -81,6 +89,10 @@ export const OFFERS = [
     descEn: "A complete lunch in one meal.",
     itemsAr: ["وجبة مشويات", "أرز", "سلطة"],
     itemsEn: ["Grill meal", "Rice", "Salad"],
+    price: 199,
+    image: "assets/img/offer-single.jpg",
+    imageAltAr: "طبق مشويات مشوي على الفحم",
+    imageAltEn: "A charcoal-grilled meat platter",
   },
 ];
 

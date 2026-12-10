@@ -3,7 +3,7 @@
    Arabic is the default and the source text; English mirrors it exactly.
    ========================================================================== */
 
-import { CONTACT, HOURS } from "./data.js?v=r12101620";
+import { CONTACT, HOURS } from "./data.js?v=r12110000";
 
 const DICT = {
   ar: {
@@ -66,7 +66,7 @@ const DICT = {
     "menu.countTwo": "صنفين في المنيو",
     "menu.countOne": "صنف واحد",
     "menu.countZero": "لا توجد أصناف",
-    "menu.empty": "مفيش أصناف في القسم ده.",
+    "menu.empty": "لا توجد أصناف في هذا القسم.",
     "menu.currency": "ج.م",
 
     "featured.eyebrow": "الأكثر طلبًا",
@@ -76,6 +76,10 @@ const DICT = {
     "offers.eyebrow": "عروض",
     "offers.title": "عروض للمة والأصحاب",
     "offers.lead": "ثلاث وجبات مجمّعة، اطلبها من المطعم أو على واتساب.",
+    "offers.badge": "الأكثر طلبًا",
+    "offer.order": "اطلب العرض",
+    "offer.currency": "جنيه",
+    "offer.message": "مرحبًا، أريد طلب {offer} بسعر {price} جنيهًا من مطعم يجعلو عامر.",
 
     "why.eyebrow": "ليه يجعلو عامر",
     "why.title": "أربع حاجات بنلتزم بيها",
@@ -115,7 +119,7 @@ const DICT = {
     "hours.eyebrow": "المواعيد",
     "hours.title": "مواعيد العمل",
     "hours.openNow": "مفتوح الآن",
-    "hours.closedNow": "مقفول الآن",
+    "hours.closedNow": "مغلق الآن",
     "hours.note": "الطلب على واتساب شغال خلال مواعيد العمل.",
     "hours.separator": " – ",
 
@@ -128,7 +132,7 @@ const DICT = {
     "visit.emailLabel": "البريد",
     "visit.address": "شارع الهرم، الجيزة، مصر",
     "visit.mapTitle": "شارع الهرم، الجيزة",
-    "visit.mapText": "اضغط على الزرار وهيفتح مكان المطعم على خرائط جوجل، وتقدر تعمل اتجاهات من موقعك.",
+    "visit.mapText": "اضغط على الزر ليُفتح مكان المطعم على خرائط جوجل، ويمكنك عمل اتجاهات من موقعك.",
     "visit.mapCta": "افتح على الخريطة",
 
     "footer.about": "مطعم شرقي ومشويات ومأكولات مصرية في شارع الهرم، الجيزة. اللمة تحلى والأكل يعمر.",
@@ -137,7 +141,7 @@ const DICT = {
     "footer.rights": "© 2026 يجعلو عامر. جميع الحقوق محفوظة.",
     "footer.demoTag": "بيانات تجريبية",
     "footer.demoNote": "أرقام وأسعار للعرض فقط.",
-    "wa.message": "مرحبًا، عايز أطلب من يجعلو عامر.",
+    "wa.message": "مرحبًا، أريد أن أطلب من مطعم يجعلو عامر.",
   },
 
   en: {
@@ -210,6 +214,10 @@ const DICT = {
     "offers.eyebrow": "Offers",
     "offers.title": "Offers for family and friends",
     "offers.lead": "Three set meals. Order them at the restaurant or on WhatsApp.",
+    "offers.badge": "Most ordered",
+    "offer.order": "Order this offer",
+    "offer.currency": "EGP",
+    "offer.message": "Hello, I would like to order the {offer} for {price} EGP from Yeg3alo 3amer.",
 
     "why.eyebrow": "Why Yeg3alo 3amer",
     "why.title": "Four things we commit to",
