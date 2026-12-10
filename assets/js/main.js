@@ -2,13 +2,13 @@
    Entry point — wires the modules together.
    ========================================================================== */
 
-import { CONTACT } from "./data.js";
-import { initLang, onChange, t } from "./i18n.js";
-import { initTheme, refreshThemeLabel } from "./theme.js";
-import { renderMenu } from "./menu.js";
-import { refreshHoursStatus, renderComponents } from "./components.js";
-import { initHeader, initMobileNav, initActiveSection, initBackToTop } from "./nav.js";
-import { initReveal } from "./reveal.js";
+import { CONTACT } from "./data.js?v=26c3707b";
+import { initLang, onChange, t } from "./i18n.js?v=26c3707b";
+import { initTheme, refreshThemeLabel } from "./theme.js?v=26c3707b";
+import { renderMenu } from "./menu.js?v=26c3707b";
+import { refreshHoursStatus, renderComponents } from "./components.js?v=26c3707b";
+import { initHeader, initMobileNav, initActiveSection, initBackToTop } from "./nav.js?v=26c3707b";
+import { initReveal } from "./reveal.js?v=26c3707b";
 
 /* Every contact link is built from CONTACT, so the number lives in one place. */
 function applyContactLinks() {
