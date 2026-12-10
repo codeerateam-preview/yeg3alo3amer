@@ -217,7 +217,9 @@
   max-height: 100vh;
   max-height: 100dvh;
   padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
-  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur);
+  /* visibility is not transitioned: while it is still hidden the panel cannot
+     take focus, and the menu must hand focus to its close button on open. */
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
 .mobile-nav.is-open { opacity: 1; transform: none; visibility: visible; }
