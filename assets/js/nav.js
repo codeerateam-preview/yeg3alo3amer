@@ -2,7 +2,7 @@
    Navigation — sticky header state, mobile drawer, active section, back to top
    ========================================================================== */
 
-import { t } from "./i18n.js?v=r12104400";
+import { t } from "./i18n.js?v=r12104600";
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 

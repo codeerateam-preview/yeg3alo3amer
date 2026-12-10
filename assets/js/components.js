@@ -2,9 +2,9 @@
    Components — featured dishes, offers, reviews and opening hours
    ========================================================================== */
 
-import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=r12104400";
-import { getLang, t } from "./i18n.js?v=r12104400";
-import { isOpenNow } from "./hours.js?v=r12104400";
+import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=r12104600";
+import { getLang, t } from "./i18n.js?v=r12104600";
+import { isOpenNow } from "./hours.js?v=r12104600";
 
 const lang = () => getLang();
 const pick = (item, ar, en) => (lang() === "ar" ? item[ar] : item[en]);
@@ -56,6 +56,7 @@ function renderOffers() {
     const article = document.createElement("article");
     article.className = `offer${offer.featured ? " offer--featured" : ""}`;
     article.dataset.reveal = "";
+    article.dataset.fabAvoid = "";
     article.style.setProperty("--reveal-delay", `${index * 70}ms`);
     const items = (lang() === "ar" ? offer.itemsAr : offer.itemsEn)
       .map((item) => `<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>${item}</span></li>`)
