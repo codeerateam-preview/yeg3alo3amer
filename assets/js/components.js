@@ -2,9 +2,9 @@
    Components — featured dishes, offers, reviews and opening hours
    ========================================================================== */
 
-import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=r12101620";
-import { getLang, t } from "./i18n.js?v=r12101620";
-import { isOpenNow } from "./hours.js?v=r12101620";
+import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=r12102100";
+import { getLang, t } from "./i18n.js?v=r12102100";
+import { isOpenNow } from "./hours.js?v=r12102100";
 
 const lang = () => getLang();
 const pick = (item, ar, en) => (lang() === "ar" ? item[ar] : item[en]);
@@ -42,6 +42,10 @@ function renderFeatured() {
   });
 }
 
+function escapeAttribute(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 function renderOffers() {
   const grid = document.getElementById("offersGrid");
   if (!grid) return;
@@ -55,13 +59,28 @@ function renderOffers() {
     const items = (lang() === "ar" ? offer.itemsAr : offer.itemsEn)
       .map((item) => `<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>${item}</span></li>`)
       .join("");
+    const name = pick(offer, "ar", "en");
+    const orderText = t("offer.message").replace("{offer}", name).replace("{price}", `${offer.price}`);
+    const was = offer.wasPrice ? `<s class="offer__was">${offer.wasPrice}</s>` : "";
     article.innerHTML = `
-      <div class="offer__head">
-        <h3 class="offer__title">${pick(offer, "ar", "en")}</h3>
-        <span class="offer__people">${pick(offer, "peopleAr", "peopleEn")}</span>
+      <div class="offer__media">
+        <img src="${offer.image}" alt="${pick(offer, "imageAltAr", "imageAltEn")}" width="880" height="550" loading="lazy" decoding="async">
+        ${offer.featured ? `<span class="offer__badge">${t("offers.badge")}</span>` : ""}
       </div>
-      <p class="offer__desc">${pick(offer, "descAr", "descEn")}</p>
-      <ul class="offer__list">${items}</ul>
+      <div class="offer__body">
+        <div class="offer__head">
+          <h3 class="offer__title">${name}</h3>
+          <span class="offer__people">${pick(offer, "peopleAr", "peopleEn")}</span>
+        </div>
+        <p class="offer__desc">${pick(offer, "descAr", "descEn")}</p>
+        <ul class="offer__list">${items}</ul>
+        <div class="offer__foot">
+          <p class="offer__price">${was}<span class="offer__amount">${offer.price}</span><span class="offer__currency">${t("offer.currency")}</span></p>
+          <a class="btn btn--sm" href="#" data-wa-link data-wa-offer="${escapeAttribute(orderText)}">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>${t("offer.order")}</span>
+          </a>
+        </div>
+      </div>
     `;
     grid.appendChild(article);
   });

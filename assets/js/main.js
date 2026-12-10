@@ -2,20 +2,24 @@
    Entry point — wires the modules together.
    ========================================================================== */
 
-import { CONTACT } from "./data.js?v=r12101620";
-import { initLang, onChange, t } from "./i18n.js?v=r12101620";
-import { initTheme, refreshThemeLabel } from "./theme.js?v=r12101620";
-import { renderMenu } from "./menu.js?v=r12101620";
-import { refreshHoursStatus, renderComponents } from "./components.js?v=r12101620";
-import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12101620";
-import { initReveal } from "./reveal.js?v=r12101620";
+import { CONTACT } from "./data.js?v=r12102100";
+import { initLang, onChange, t } from "./i18n.js?v=r12102100";
+import { initTheme, refreshThemeLabel } from "./theme.js?v=r12102100";
+import { renderMenu } from "./menu.js?v=r12102100";
+import { refreshHoursStatus, renderComponents } from "./components.js?v=r12102100";
+import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12102100";
+import { initReveal } from "./reveal.js?v=r12102100";
+import { initCharacter } from "./character.js?v=r12102100";
 
 /* Every contact link is built from CONTACT, so the number lives in one place. */
 function applyContactLinks() {
   const whatsapp = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(t("wa.message"))}`;
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.mapsQuery)}`;
 
-  document.querySelectorAll("[data-wa-link]").forEach((link) => link.setAttribute("href", whatsapp));
+  document.querySelectorAll("[data-wa-link]").forEach((link) => {
+    const offer = link.dataset.waOffer;
+    link.setAttribute("href", offer ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(offer)}` : whatsapp);
+  });
   document.querySelectorAll('[data-contact="tel"]').forEach((link) => link.setAttribute("href", `tel:${CONTACT.phone}`));
   document.querySelectorAll('[data-contact="mail"]').forEach((link) => link.setAttribute("href", `mailto:${CONTACT.email}`));
   document.querySelectorAll('[data-contact="map"]').forEach((link) => link.setAttribute("href", maps));
@@ -59,6 +63,7 @@ function boot() {
   initActiveSection();
   initBackToTop();
   renderContent();
+  initCharacter();
   syncStructuredData();
 
   onChange(() => renderContent());

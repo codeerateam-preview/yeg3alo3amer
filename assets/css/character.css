@@ -1,0 +1,120 @@
+/* ==========================================================================
+   عم عامر | Uncle Amer — the host character
+   ========================================================================== */
+
+.hero__character {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.amr {
+  position: relative;
+  display: block;
+  width: clamp(170px, 40vw, 240px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  translate: 0 var(--amr-shift, 0px);
+  transition: translate 240ms var(--ease);
+}
+
+.amr:focus-visible {
+  outline: 3px solid var(--gold-300);
+  outline-offset: 10px;
+  border-radius: var(--radius-lg);
+}
+
+.amr__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 18px 26px rgba(20, 16, 12, 0.4));
+  animation: amr-float 6s ease-in-out infinite;
+}
+
+@keyframes amr-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.amr__arm { transform-origin: 200px 196px; transition: transform 320ms var(--ease); }
+.amr__tray { transform-origin: 232px 138px; transition: transform 320ms var(--ease); }
+.amr__steam { animation: amr-steam 3.6s ease-in-out infinite; }
+.amr__steam--b { animation-delay: 0.7s; }
+.amr__steam--c { animation-delay: 1.4s; }
+
+@keyframes amr-steam {
+  0% { opacity: 0.15; transform: translateY(4px); }
+  45% { opacity: 0.85; }
+  100% { opacity: 0.15; transform: translateY(-6px); }
+}
+
+.amr.is-serving .amr__arm { transform: rotate(-9deg); }
+.amr.is-serving .amr__tray { transform: translateY(-10px) rotate(-3deg); }
+
+.amr__bubble {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: calc(100% - 4px);
+  width: max-content;
+  max-width: min(15rem, 74vw);
+  transform: translateX(-50%) translateY(6px);
+  padding: 0.55rem 0.85rem;
+  border-radius: 16px;
+  background: var(--beige-100);
+  color: var(--brown-900);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  pointer-events: none;
+}
+
+.amr__bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  border: 8px solid transparent;
+  border-top-color: var(--beige-100);
+}
+
+.amr.is-serving .amr__bubble,
+.amr:hover .amr__bubble,
+.amr:focus-visible .amr__bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.amr__tag {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.amr__tag strong { font-family: var(--font-display); font-size: 1rem; color: #fdf8ef; }
+.amr__tag span { color: rgba(233, 220, 198, 0.75); }
+
+@media (max-width: 900px) {
+  .amr { width: clamp(150px, 44vw, 200px); }
+  .amr__bubble { font-size: 0.82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amr,
+  .amr__svg,
+  .amr__steam,
+  .amr__arm,
+  .amr__tray { animation: none !important; transition: none !important; }
+  .amr { translate: none; }
+}

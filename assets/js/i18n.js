@@ -3,7 +3,7 @@
    Arabic is the default and the source text; English mirrors it exactly.
    ========================================================================== */
 
-import { CONTACT, HOURS } from "./data.js?v=r12101620";
+import { CONTACT, HOURS } from "./data.js?v=r12102100";
 
 const DICT = {
   ar: {
@@ -75,7 +75,19 @@ const DICT = {
 
     "offers.eyebrow": "عروض",
     "offers.title": "عروض للمة والأصحاب",
-    "offers.lead": "ثلاث وجبات مجمّعة، اطلبها من المطعم أو على واتساب.",
+    "offers.lead": "ثلاث وجبات مجمّعة بأسعارها، اطلبها من المطعم أو على واتساب.",
+    "offers.badge": "الأكثر طلبًا",
+    "offer.order": "اطلب العرض",
+    "offer.currency": "جنيه",
+    "offer.was": "بدل",
+    "offer.message": "أهلاً، عايز أطلب {offer} بـ {price} جنيه.",
+    "amr.name": "عم عامر",
+    "amr.role": "صاحب المطعم",
+    "amr.greeting": "أهلاً بيك! اتفضل، المشويات سخنة.",
+    "amr.line1": "اتفضل، ده ميكس جريل على الفحم.",
+    "amr.line2": "لحظة واحدة، بجهزلك الصينية.",
+    "amr.line3": "اللمة تحلى والأكل يعمر، اتفضلوا.",
+    "amr.tap": "دوس على عم عامر",
 
     "why.eyebrow": "ليه يجعلو عامر",
     "why.title": "أربع حاجات بنلتزم بيها",
@@ -209,7 +221,19 @@ const DICT = {
 
     "offers.eyebrow": "Offers",
     "offers.title": "Offers for family and friends",
-    "offers.lead": "Three set meals. Order them at the restaurant or on WhatsApp.",
+    "offers.lead": "Three set meals, priced. Order them at the restaurant or on WhatsApp.",
+    "offers.badge": "Most ordered",
+    "offer.order": "Order this offer",
+    "offer.currency": "EGP",
+    "offer.was": "was",
+    "offer.message": "Hello, I would like to order the {offer} for {price} EGP.",
+    "amr.name": "Uncle Amer",
+    "amr.role": "The owner",
+    "amr.greeting": "Welcome! Come in, the grills are hot.",
+    "amr.line1": "Here you go, mixed grill off the charcoal.",
+    "amr.line2": "One moment, I am getting the tray ready.",
+    "amr.line3": "The table gets better, and the food fills it.",
+    "amr.tap": "Tap Uncle Amer",
 
     "why.eyebrow": "Why Yeg3alo 3amer",
     "why.title": "Four things we commit to",
