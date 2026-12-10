@@ -26,7 +26,7 @@
 .amr {
   position: relative;
   display: block;
-  width: clamp(190px, 30vw, 290px);
+  width: clamp(170px, 24vw, 240px);
   padding: 0;
   border: 0;
   background: none;
@@ -121,7 +121,7 @@
 .amr__tag span { color: rgba(233, 220, 198, 0.75); }
 
 @media (max-width: 900px) {
-  .amr { width: clamp(160px, 46vw, 215px); }
+  .amr { width: clamp(150px, 42vw, 195px); }
   .amr__bubble { font-size: 0.82rem; }
 }
 

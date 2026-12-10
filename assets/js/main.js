@@ -2,14 +2,14 @@
    Entry point — wires the modules together.
    ========================================================================== */
 
-import { CONTACT } from "./data.js?v=r12102600";
-import { initLang, onChange, t } from "./i18n.js?v=r12102600";
-import { initTheme, refreshThemeLabel } from "./theme.js?v=r12102600";
-import { renderMenu } from "./menu.js?v=r12102600";
-import { refreshHoursStatus, renderComponents } from "./components.js?v=r12102600";
-import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12102600";
-import { initReveal } from "./reveal.js?v=r12102600";
-import { initCharacter } from "./character.js?v=r12102600";
+import { CONTACT } from "./data.js?v=r12102800";
+import { initLang, onChange, t } from "./i18n.js?v=r12102800";
+import { initTheme, refreshThemeLabel } from "./theme.js?v=r12102800";
+import { renderMenu } from "./menu.js?v=r12102800";
+import { refreshHoursStatus, renderComponents } from "./components.js?v=r12102800";
+import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12102800";
+import { initReveal } from "./reveal.js?v=r12102800";
+import { initCharacter } from "./character.js?v=r12102800";
 
 /* Every contact link is built from CONTACT, so the number lives in one place. */
 function applyContactLinks() {
