@@ -38,7 +38,7 @@ const DICT = {
     "hero.text": "مشويات على الفحم، طواجن على النار، وأكل شرقي بيتعمل كل يوم في مطبخنا. تعال قابلنا في شارع الهرم، أو اطلب ووصّلك.",
     "hero.ctaMenu": "شوف المنيو",
     "hero.rating": "4.8 من 5 · 1,250 تقييم",
-    "hero.hours": "مفتوح يوميًا حتى 1 صباحًا",
+    "hero.hours": "من 12 الظهر لـ 1 صباحًا · الجمعة لـ 2",
     "hero.address": "شارع الهرم، الجيزة",
     "hero.imageAlt": "سفرة مصرية فيها مشويات وأرز وسلطات",
 
@@ -52,7 +52,7 @@ const DICT = {
     "about.point3Title": "أسعار مكتوبة في المنيو",
     "about.point3Text": " — كل صنف بسعره قدامك، من غير مفاجآت في الحساب.",
     "about.imageAlt": "صالة المطعم من جوه",
-    "about.caption": "صالتنا في شارع الهرم، مفتوحة لحد آخر الليل.",
+    "about.caption": "صالتنا في شارع الهرم، من 12 الظهر لـ 1 صباحًا.",
 
     "menu.eyebrow": "المنيو",
     "menu.title": "كل الأصناف بالأسعار",
@@ -81,8 +81,8 @@ const DICT = {
     "why.item2Text": "كل صنف مكتوب بسعره على الموقع وفي المطعم.",
     "why.item3Title": "طلب مباشر على واتساب",
     "why.item3Text": "ابعت طلبك على 01012345678 وإحنا نجهزه.",
-    "why.item4Title": "مفتوح لحد آخر الليل",
-    "why.item4Text": "من 12 الظهر لحد 1 صباحًا، والجمعة لحد 2.",
+    "why.item4Title": "شغالين كل يوم",
+    "why.item4Text": "من 12 الظهر لـ 1 صباحًا، والجمعة من 2 الظهر لـ 2 صباحًا.",
 
     "gallery.eyebrow": "المعرض",
     "gallery.title": "من المطبخ والصالة",
@@ -169,7 +169,7 @@ const DICT = {
     "hero.text": "Charcoal grills, tagines off the fire and oriental dishes cooked in our kitchen every day. Come and see us on Haram Street, or order and we will bring it over.",
     "hero.ctaMenu": "See the menu",
     "hero.rating": "4.8 out of 5 · 1,250 reviews",
-    "hero.hours": "Open daily until 1 AM",
+    "hero.hours": "Noon to 1 AM · Friday until 2 AM",
     "hero.address": "Haram Street, Giza",
     "hero.imageAlt": "An Egyptian table with grills, rice and salads",
 
@@ -183,7 +183,7 @@ const DICT = {
     "about.point3Title": "Prices written on the menu",
     "about.point3Text": " — every dish is priced in front of you, with no surprises on the bill.",
     "about.imageAlt": "The restaurant dining room",
-    "about.caption": "Our dining room on Haram Street, open late.",
+    "about.caption": "Our dining room on Haram Street, noon to 1 AM.",
 
     "menu.eyebrow": "Menu",
     "menu.title": "Every dish, with prices",
@@ -212,8 +212,8 @@ const DICT = {
     "why.item2Text": "Every dish is priced on the site and in the restaurant.",
     "why.item3Title": "Order directly on WhatsApp",
     "why.item3Text": "Send your order to 01012345678 and we will prepare it.",
-    "why.item4Title": "Open late",
-    "why.item4Text": "From noon until 1 AM, and until 2 AM on Friday.",
+    "why.item4Title": "Open every day",
+    "why.item4Text": "Noon to 1 AM, and Friday from 2 PM to 2 AM.",
 
     "gallery.eyebrow": "Gallery",
     "gallery.title": "From the kitchen and the room",
