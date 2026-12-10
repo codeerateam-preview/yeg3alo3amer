@@ -92,7 +92,7 @@ function renderCount() {
     ? DISHES.length
     : DISHES.filter((dish) => dish.category === state.filter).length;
   const template = shown === 1 ? t("menu.countOne") : t("menu.count");
-  count.textContent = template.includes("%n") ? template.replace("%n", shown) : `${shown} · ${template}`;
+  count.textContent = template.replace("%n", shown);
 }
 
 export function renderMenu() {
