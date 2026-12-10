@@ -2,7 +2,7 @@
    Navigation — sticky header state, mobile drawer, active section, back to top
    ========================================================================== */
 
-import { t } from "./i18n.js?v=b12101508";
+import { t } from "./i18n.js?v=b12101510";
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
@@ -36,6 +36,9 @@ export function initMobileNav() {
     document.body.classList.add("is-locked");
     openBtn.setAttribute("aria-expanded", "true");
     openBtn.setAttribute("aria-label", t("nav.close"));
+    /* The drawer is display:none until the class lands, and focus() on a hidden
+       element does nothing, so force a layout read first. */
+    void drawer.offsetHeight;
     const first = drawer.querySelector(FOCUSABLE);
     if (first) first.focus();
   };
