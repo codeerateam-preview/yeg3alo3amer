@@ -151,7 +151,7 @@
 
 .brand-tag {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   letter-spacing: 0.02em;
 }
@@ -210,6 +210,13 @@
   transform: translateY(-8px);
   opacity: 0;
   visibility: hidden;
+  /* A phone in landscape is shorter than this menu, so the menu itself scrolls
+     and the page behind stays locked. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur);
 }
 
@@ -271,7 +278,7 @@
   border-radius: var(--radius-pill);
   background: var(--bg-soft);
   border: 1px solid var(--border);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text-muted);
@@ -446,4 +453,21 @@
   .header-actions { gap: 0.3rem; }
   .lang-switch button { padding: 0.3rem 0.55rem; }
   .icon-btn { width: 40px; height: 40px; }
+}
+
+/* Touch sizes: every control a thumb has to hit gets 44px, and the smallest
+   phones give up the wordmark so the header still fits. */
+@media (max-width: 900px) {
+  .lang-switch button { min-width: 44px; min-height: 44px; padding: 0 0.5rem; }
+  .icon-btn { width: 44px; height: 44px; }
+  .menu-tab { min-height: 44px; }
+  .footer-links a,
+  .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mobile-nav a { min-height: 48px; }
+}
+
+@media (max-width: 380px) {
+  .brand-name,
+  .brand-tag { display: none; }
+  .brand { min-width: 44px; min-height: 44px; justify-content: center; }
 }

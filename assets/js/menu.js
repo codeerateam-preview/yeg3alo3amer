@@ -2,8 +2,8 @@
    Menu — category tabs and dish rows rendered from data.js
    ========================================================================== */
 
-import { CATEGORIES, DISHES } from "./data.js?v=b12101510";
-import { getLang, t } from "./i18n.js?v=b12101510";
+import { CATEGORIES, DISHES } from "./data.js?v=r12101610";
+import { getLang, t } from "./i18n.js?v=r12101610";
 
 const state = { filter: "all" };
 

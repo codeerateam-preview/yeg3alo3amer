@@ -78,6 +78,19 @@
   --header-h: 72px;
 }
 
+/* Ultra-wide: the container and the type scale keep growing with the screen
+   instead of freezing at the 1180px laptop width. */
+@media (min-width: 1600px) {
+  :root {
+    --container: clamp(1180px, 74vw, 1560px);
+    --section-pad: clamp(5rem, 6vw, 7.5rem);
+    --header-h: 80px;
+    --step-3: clamp(2rem, 1.4rem + 1.6vw, 2.9rem);
+    --step-4: clamp(2.6rem, 1.6rem + 3vw, 4.2rem);
+    --step-5: clamp(3.2rem, 1.7rem + 4.6vw, 5.6rem);
+  }
+}
+
 :root[data-theme="dark"] {
   --bg: #17140f;
   --bg-elevated: #221d17;

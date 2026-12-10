@@ -46,6 +46,10 @@
   max-width: 44rem;
 }
 
+@media (min-width: 1600px) {
+  .hero__inner { max-width: 52rem; }
+}
+
 .hero__title {
   font-size: var(--step-5);
   line-height: 1.08;
@@ -473,7 +477,7 @@
 
 .contact-item__icon .icon { width: 20px; height: 20px; }
 
-.contact-item__label {
+.contact-item__label { font-size: 0.82rem;
   display: block;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -569,7 +573,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding-top: var(--space-5);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: rgba(233, 220, 198, 0.6);
 }
 
@@ -578,8 +582,8 @@
 /* ---------- Floating WhatsApp ---------- */
 .wa-float {
   position: fixed;
-  inset-inline-end: clamp(0.9rem, 3vw, 1.75rem);
-  bottom: clamp(0.9rem, 3vw, 1.75rem);
+  inset-inline-end: max(clamp(0.9rem, 3vw, 1.75rem), env(safe-area-inset-right));
+  bottom: calc(clamp(0.9rem, 3vw, 1.75rem) + env(safe-area-inset-bottom));
   z-index: 90;
   display: inline-flex;
   align-items: center;
@@ -604,8 +608,8 @@
 /* ---------- Back to top ---------- */
 .to-top {
   position: fixed;
-  inset-inline-end: clamp(0.9rem, 3vw, 1.75rem);
-  bottom: calc(clamp(0.9rem, 3vw, 1.75rem) + 64px);
+  inset-inline-end: max(clamp(0.9rem, 3vw, 1.75rem), env(safe-area-inset-right));
+  bottom: calc(clamp(0.9rem, 3vw, 1.75rem) + 64px + env(safe-area-inset-bottom));
   z-index: 90;
   width: 44px;
   height: 44px;
