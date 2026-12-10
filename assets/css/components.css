@@ -166,8 +166,10 @@
 
 .primary-nav a {
   position: relative;
-  display: inline-block;
-  padding: 0.4rem 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.1rem;
   font-size: var(--step--1);
   font-weight: 600;
   color: var(--text-muted);
@@ -178,7 +180,7 @@
   content: "";
   position: absolute;
   inset-inline: 0;
-  bottom: -2px;
+  bottom: 0.5rem;
   height: 2px;
   border-radius: 2px;
   background: var(--accent);
