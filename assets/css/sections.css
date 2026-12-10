@@ -316,7 +316,7 @@
   inset-inline: 0;
   bottom: 0;
   padding: 1.75rem 0.85rem 0.7rem;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: #fdf8ef;
   background: linear-gradient(to top, rgba(36, 32, 28, 0.85), transparent);
@@ -479,9 +479,9 @@
 
 .contact-item__icon .icon { width: 20px; height: 20px; }
 
-.contact-item__label { font-size: 0.82rem;
+.contact-item__label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
