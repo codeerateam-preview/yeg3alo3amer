@@ -1,0 +1,354 @@
+/* ==========================================================================
+   i18n — every user-facing string in both languages.
+   Arabic is the default and the source text; English mirrors it exactly.
+   ========================================================================== */
+
+const DICT = {
+  ar: {
+    "meta.title": "يجعلو عامر | Yeg3alo 3amer — مطعم شرقي ومشويات في شارع الهرم",
+    "meta.description": "يجعلو عامر، مطعم شرقي ومشويات ومأكولات مصرية في شارع الهرم، الجيزة. شوف المنيو بالأسعار، العروض، المواعيد، واطلب على واتساب.",
+
+    "a11y.skip": "تخطَّ إلى المحتوى",
+    "a11y.toTop": "رجوع لأعلى",
+
+    "brand.home": "يجعلو عامر — الصفحة الرئيسية",
+    "brand.name": "يجعلو عامر",
+    "brand.nameEn": "Yeg3alo 3amer",
+    "brand.tag": "اللمة تحلى والأكل يعمر",
+
+    "nav.mainLabel": "التنقل الرئيسي",
+    "nav.drawerLabel": "قائمة التنقل",
+    "nav.menu": "المنيو",
+    "nav.about": "عن المطعم",
+    "nav.offers": "العروض",
+    "nav.gallery": "المعرض",
+    "nav.reviews": "التقييمات",
+    "nav.visit": "الموقع",
+    "nav.viewMenu": "عرض المنيو",
+    "nav.open": "افتح القائمة",
+    "nav.close": "إغلاق",
+
+    "lang.group": "اللغة",
+    "theme.toDark": "الوضع الليلي",
+    "theme.toLight": "الوضع النهاري",
+    "cta.order": "اطلب على واتساب",
+
+    "hero.eyebrow": "مطعم شرقي · مشويات · مأكولات مصرية",
+    "hero.title": "اللمة تحلى،<br>والأكل <em>يعمر</em>.",
+    "hero.text": "مشويات على الفحم، طواجن على النار، وأكل شرقي بيتعمل كل يوم في مطبخنا. تعال قابلنا في شارع الهرم، أو اطلب ووصّلك.",
+    "hero.ctaMenu": "شوف المنيو",
+    "hero.rating": "4.8 من 5 · 1,250 تقييم",
+    "hero.hours": "مفتوح يوميًا حتى 1 صباحًا",
+    "hero.address": "شارع الهرم، الجيزة",
+    "hero.imageAlt": "سفرة مصرية فيها مشويات وأرز وسلطات",
+
+    "about.eyebrow": "عن المطعم",
+    "about.title": "أكل بيتي بطعم اللمة",
+    "about.text": "يجعلو عامر مطعم شرقي في شارع الهرم، بيعمل المشويات والطواجن والأكلات المصرية كل يوم بمكونات طازجة. فكرتنا بسيطة: أكل تعرفه، طعمه مظبوط، وسعره واضح، في مكان تقدر تجيب فيه العيلة والأصحاب.",
+    "about.point1Title": "مشويات على الفحم",
+    "about.point1Text": " — الكفتة والكباب والفرخة بتتشوي على الطلب.",
+    "about.point2Title": "طواجن ومأكولات مصرية",
+    "about.point2Text": " — ملوخية وبامية وفتة وأرز شرقي من مطبخ البيت.",
+    "about.point3Title": "أسعار مكتوبة في المنيو",
+    "about.point3Text": " — كل صنف بسعره قدامك، من غير مفاجآت في الحساب.",
+    "about.imageAlt": "صالة المطعم من جوه",
+    "about.caption": "صالتنا في شارع الهرم، مفتوحة لحد آخر الليل.",
+
+    "menu.eyebrow": "المنيو",
+    "menu.title": "كل الأصناف بالأسعار",
+    "menu.lead": "اختار القسم اللي تحبه، والأسعار بالجنيه المصري.",
+    "menu.tabsLabel": "أقسام المنيو",
+    "menu.all": "كل الأصناف",
+    "menu.count": "13 صنفًا في المنيو",
+    "menu.countOne": "صنف واحد",
+    "menu.empty": "مفيش أصناف في القسم ده.",
+    "menu.currency": "ج.م",
+
+    "featured.eyebrow": "الأكثر طلبًا",
+    "featured.title": "أطباق يستاهل تبدأ بيها",
+    "featured.lead": "أربع أطباق بنجهزها كل يوم، وهي أول حاجة بننصح بيها لو أول مرة تزورنا.",
+
+    "offers.eyebrow": "عروض",
+    "offers.title": "عروض للمة والأصحاب",
+    "offers.lead": "ثلاث وجبات مجمّعة، اطلبها من المطعم أو على واتساب.",
+
+    "why.eyebrow": "ليه يجعلو عامر",
+    "why.title": "أربع حاجات بنلتزم بيها",
+    "why.lead": "مش وعود كبيرة، حاجات تقدر تشوفها بنفسك.",
+    "why.item1Title": "تقييم 4.8 من 5",
+    "why.item1Text": "من 1,250 تقييم لزوار المطعم.",
+    "why.item2Title": "منيو بأسعار واضحة",
+    "why.item2Text": "كل صنف مكتوب بسعره على الموقع وفي المطعم.",
+    "why.item3Title": "طلب مباشر على واتساب",
+    "why.item3Text": "ابعت طلبك على 01012345678 وإحنا نجهزه.",
+    "why.item4Title": "مفتوح لحد آخر الليل",
+    "why.item4Text": "من 12 الظهر لحد 1 صباحًا، والجمعة لحد 2.",
+
+    "gallery.eyebrow": "المعرض",
+    "gallery.title": "من المطبخ والصالة",
+    "gallery.lead": "صور من أكلنا ومن المكان.",
+    "gallery.alt1": "سفرة مشويات مصرية",
+    "gallery.alt2": "طاجن بامية باللحمة",
+    "gallery.alt3": "صالة المطعم",
+    "gallery.alt4": "حواوشي بلدي",
+    "gallery.alt5": "كنافة بالقشطة",
+    "gallery.alt6": "طبق ميكس جريل",
+    "gallery.cap1": "سفرة مشويات",
+    "gallery.cap2": "طاجن بامية",
+    "gallery.cap3": "الصالة",
+    "gallery.cap4": "حواوشي بلدي",
+    "gallery.cap5": "كنافة بالقشطة",
+    "gallery.cap6": "ميكس جريل",
+
+    "reviews.eyebrow": "التقييمات",
+    "reviews.title": "4.8 من 5 · 1,250 تقييم",
+    "reviews.lead": "آراء زوار المطعم.",
+    "reviews.demoTag": "محتوى تجريبي",
+    "reviews.demoNote": "التقييمات المعروضة نموذج توضيحي للتصميم.",
+    "reviews.stars": "من 5 نجوم",
+
+    "hours.eyebrow": "المواعيد",
+    "hours.title": "مواعيد العمل",
+    "hours.openNow": "مفتوح الآن",
+    "hours.closedNow": "مقفول الآن",
+    "hours.note": "الطلب على واتساب شغال خلال مواعيد العمل.",
+    "hours.separator": " – ",
+
+    "visit.eyebrow": "الموقع والتواصل",
+    "visit.title": "تعال لنا في الهرم",
+    "visit.lead": "العنوان ورقم التليفون وواتساب، كل حاجة في مكان واحد.",
+    "visit.addressLabel": "العنوان",
+    "visit.phoneLabel": "تليفون",
+    "visit.whatsappLabel": "واتساب",
+    "visit.emailLabel": "البريد",
+    "visit.address": "شارع الهرم، الجيزة، مصر",
+    "visit.mapTitle": "شارع الهرم، الجيزة",
+    "visit.mapText": "اضغط على الزرار وهيفتح مكان المطعم على خرائط جوجل، وتقدر تعمل اتجاهات من موقعك.",
+    "visit.mapCta": "افتح على الخريطة",
+
+    "footer.about": "مطعم شرقي ومشويات ومأكولات مصرية في شارع الهرم، الجيزة. اللمة تحلى والأكل يعمر.",
+    "footer.navTitle": "روابط",
+    "footer.contactTitle": "تواصل",
+    "footer.rights": "© 2026 يجعلو عامر. جميع الحقوق محفوظة.",
+    "footer.demoTag": "بيانات تجريبية",
+    "footer.demoNote": "أرقام وأسعار للعرض فقط.",
+    "wa.message": "مرحبًا، عايز أطلب من يجعلو عامر.",
+  },
+
+  en: {
+    "meta.title": "Yeg3alo 3amer | يجعلو عامر — Oriental grill restaurant on Haram Street",
+    "meta.description": "Yeg3alo 3amer, an oriental grill and Egyptian food restaurant on Haram Street, Giza. See the menu with prices, the offers, the opening hours, and order on WhatsApp.",
+
+    "a11y.skip": "Skip to content",
+    "a11y.toTop": "Back to top",
+
+    "brand.home": "Yeg3alo 3amer — home",
+    "brand.name": "Yeg3alo 3amer",
+    "brand.nameEn": "يجعلو عامر",
+    "brand.tag": "Good food, good company",
+
+    "nav.mainLabel": "Main navigation",
+    "nav.drawerLabel": "Navigation menu",
+    "nav.menu": "Menu",
+    "nav.about": "About",
+    "nav.offers": "Offers",
+    "nav.gallery": "Gallery",
+    "nav.reviews": "Reviews",
+    "nav.visit": "Location",
+    "nav.viewMenu": "View menu",
+    "nav.open": "Open menu",
+    "nav.close": "Close",
+
+    "lang.group": "Language",
+    "theme.toDark": "Switch to dark mode",
+    "theme.toLight": "Switch to light mode",
+    "cta.order": "Order on WhatsApp",
+
+    "hero.eyebrow": "Oriental · Grills · Egyptian food",
+    "hero.title": "The table gets better,<br>and the food <em>fills it</em>.",
+    "hero.text": "Charcoal grills, tagines off the fire and oriental dishes cooked in our kitchen every day. Come and see us on Haram Street, or order and we will bring it over.",
+    "hero.ctaMenu": "See the menu",
+    "hero.rating": "4.8 out of 5 · 1,250 reviews",
+    "hero.hours": "Open daily until 1 AM",
+    "hero.address": "Haram Street, Giza",
+    "hero.imageAlt": "An Egyptian table with grills, rice and salads",
+
+    "about.eyebrow": "About the restaurant",
+    "about.title": "Home cooking, made for company",
+    "about.text": "Yeg3alo 3amer is an oriental restaurant on Haram Street, serving grills, tagines and Egyptian dishes every day with fresh ingredients. Our idea is simple: food you know, cooked right, at a price you can see, in a place where you can bring the family and friends.",
+    "about.point1Title": "Charcoal grills",
+    "about.point1Text": " — kofta, kebab and chicken are grilled to order.",
+    "about.point2Title": "Tagines and Egyptian dishes",
+    "about.point2Text": " — molokhia, okra, fattah and oriental rice from a home kitchen.",
+    "about.point3Title": "Prices written on the menu",
+    "about.point3Text": " — every dish is priced in front of you, with no surprises on the bill.",
+    "about.imageAlt": "The restaurant dining room",
+    "about.caption": "Our dining room on Haram Street, open late.",
+
+    "menu.eyebrow": "Menu",
+    "menu.title": "Every dish, with prices",
+    "menu.lead": "Pick a section. All prices are in Egyptian pounds.",
+    "menu.tabsLabel": "Menu sections",
+    "menu.all": "All dishes",
+    "menu.count": "13 dishes on the menu",
+    "menu.countOne": "1 dish",
+    "menu.empty": "No dishes in this section.",
+    "menu.currency": "EGP",
+
+    "featured.eyebrow": "Most ordered",
+    "featured.title": "Four dishes worth starting with",
+    "featured.lead": "Four dishes we make every day, and the first thing we suggest if it is your first visit.",
+
+    "offers.eyebrow": "Offers",
+    "offers.title": "Offers for family and friends",
+    "offers.lead": "Three set meals. Order them at the restaurant or on WhatsApp.",
+
+    "why.eyebrow": "Why Yeg3alo 3amer",
+    "why.title": "Four things we commit to",
+    "why.lead": "Not big promises, things you can check yourself.",
+    "why.item1Title": "Rated 4.8 out of 5",
+    "why.item1Text": "From 1,250 guest reviews.",
+    "why.item2Title": "A menu with clear prices",
+    "why.item2Text": "Every dish is priced on the site and in the restaurant.",
+    "why.item3Title": "Order directly on WhatsApp",
+    "why.item3Text": "Send your order to 01012345678 and we will prepare it.",
+    "why.item4Title": "Open late",
+    "why.item4Text": "From noon until 1 AM, and until 2 AM on Friday.",
+
+    "gallery.eyebrow": "Gallery",
+    "gallery.title": "From the kitchen and the room",
+    "gallery.lead": "Pictures of our food and our place.",
+    "gallery.alt1": "An Egyptian grill spread",
+    "gallery.alt2": "Okra and beef tagine",
+    "gallery.alt3": "The restaurant dining room",
+    "gallery.alt4": "Baladi hawawshi",
+    "gallery.alt5": "Kunafa with cream",
+    "gallery.alt6": "A mixed grill platter",
+    "gallery.cap1": "Grill spread",
+    "gallery.cap2": "Okra tagine",
+    "gallery.cap3": "The room",
+    "gallery.cap4": "Baladi hawawshi",
+    "gallery.cap5": "Kunafa with cream",
+    "gallery.cap6": "Mixed grill",
+
+    "reviews.eyebrow": "Reviews",
+    "reviews.title": "4.8 out of 5 · 1,250 reviews",
+    "reviews.lead": "What guests say.",
+    "reviews.demoTag": "Demo content",
+    "reviews.demoNote": "The reviews shown are sample content for the design.",
+    "reviews.stars": "out of 5 stars",
+
+    "hours.eyebrow": "Hours",
+    "hours.title": "Opening hours",
+    "hours.openNow": "Open now",
+    "hours.closedNow": "Closed now",
+    "hours.note": "WhatsApp orders are answered during opening hours.",
+    "hours.separator": " – ",
+
+    "visit.eyebrow": "Location and contact",
+    "visit.title": "Come and see us in Haram",
+    "visit.lead": "Address, phone and WhatsApp, all in one place.",
+    "visit.addressLabel": "Address",
+    "visit.phoneLabel": "Phone",
+    "visit.whatsappLabel": "WhatsApp",
+    "visit.emailLabel": "Email",
+    "visit.address": "Haram Street, Giza, Egypt",
+    "visit.mapTitle": "Haram Street, Giza",
+    "visit.mapText": "The button opens our spot on Google Maps, and you can get directions from where you are.",
+    "visit.mapCta": "Open in Maps",
+
+    "footer.about": "An oriental grill and Egyptian food restaurant on Haram Street, Giza. Good food, good company.",
+    "footer.navTitle": "Links",
+    "footer.contactTitle": "Contact",
+    "footer.rights": "© 2026 Yeg3alo 3amer. All rights reserved.",
+    "footer.demoTag": "Demo data",
+    "footer.demoNote": "Numbers and prices are for demonstration only.",
+    "wa.message": "Hello, I would like to order from Yeg3alo 3amer.",
+  },
+};
+
+export const LANGS = ["ar", "en"];
+
+let currentLang = "ar";
+const listeners = new Set();
+
+export function getLang() {
+  return currentLang;
+}
+
+export function t(key) {
+  return DICT[currentLang][key] ?? DICT.ar[key] ?? key;
+}
+
+export function onChange(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function applyAttributes(lang) {
+  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+    el.dataset.i18nAttr.split(",").forEach((pair) => {
+      const [attr, key] = pair.split(":").map((part) => part.trim());
+      if (attr && key) el.setAttribute(attr, t(key));
+    });
+  });
+}
+
+function applyText(lang) {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+}
+
+function applyDocumentMeta(lang) {
+  document.title = t("meta.title");
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.setAttribute("content", t("meta.description"));
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute("content", t("meta.title"));
+  const ogDescription = document.querySelector('meta[property="og:description"]');
+  if (ogDescription) ogDescription.setAttribute("content", t("meta.description"));
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) ogLocale.setAttribute("content", lang === "ar" ? "ar_EG" : "en_US");
+}
+
+export function setLang(lang, { persist = true, notify = true } = {}) {
+  currentLang = LANGS.includes(lang) ? lang : "ar";
+  const root = document.documentElement;
+  root.lang = currentLang;
+  root.dir = currentLang === "ar" ? "rtl" : "ltr";
+  root.dataset.lang = currentLang;
+
+  applyText(currentLang);
+  applyAttributes(currentLang);
+  applyDocumentMeta(currentLang);
+
+  document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.langBtn === currentLang));
+  });
+
+  if (persist) {
+    try {
+      localStorage.setItem("y3a-lang", currentLang);
+    } catch (error) {
+      /* private mode: language simply is not remembered */
+    }
+    const url = new URL(window.location.href);
+    if (currentLang === "en") url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    window.history.replaceState({}, "", url);
+  }
+
+  if (notify) listeners.forEach((listener) => listener(currentLang));
+}
+
+export function initLang() {
+  const initial = document.documentElement.dataset.lang === "en" ? "en" : "ar";
+  setLang(initial, { persist: false });
+  document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => setLang(btn.dataset.langBtn));
+  });
+}
