@@ -434,3 +434,16 @@
   border-bottom: 2px solid var(--accent-soft);
   margin-bottom: 0.25rem;
 }
+
+/* ---------- Small-screen header ---------- */
+@media (max-width: 560px) {
+  .header-inner { gap: 0.4rem; }
+  .brand { gap: 0.5rem; min-width: 0; }
+  .brand-tag { display: none; }
+  .brand-name { font-size: 0.98rem; white-space: nowrap; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
+  .brand-mark svg { width: 20px; height: 20px; }
+  .header-actions { gap: 0.3rem; }
+  .lang-switch button { padding: 0.3rem 0.55rem; }
+  .icon-btn { width: 40px; height: 40px; }
+}
