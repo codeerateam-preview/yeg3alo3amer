@@ -93,7 +93,7 @@ export const OFFERS = [
     itemsEn: ["Single grill meal", "Oriental rice", "Salad"],
     price: 199,
     wasPrice: null,
-    image: "assets/img/offer-meal.jpg",
+    image: "assets/img/offer-single.jpg",
     imageAltAr: "طبق مشويات مشوي على الفحم",
     imageAltEn: "A charcoal-grilled meat platter",
   },
