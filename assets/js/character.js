@@ -5,7 +5,7 @@
    the figure drifts slightly while the hero scrolls past.
    ========================================================================== */
 
-import { t } from "./i18n.js?v=r12102800";
+import { t } from "./i18n.js?v=r12103000";
 
 const LINES = ["amr.line1", "amr.line2", "amr.line3"];
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;

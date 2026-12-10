@@ -267,6 +267,13 @@ html[lang="ar"] .hero__title { line-height: 1.36; }
 .offer__currency { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
 .offer__was { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; }
 
+.offer__foot .btn { min-height: 44px; }
+
+@media (max-width: 560px) {
+  .offer__foot { flex-direction: column; align-items: stretch; }
+  .offer__foot .btn { width: 100%; justify-content: center; }
+}
+
 .offer--featured .offer__amount { color: var(--gold-300); }
 .offer--featured .offer__currency { color: rgba(233, 220, 198, 0.75); }
 .offer--featured .offer__foot { border-top-color: rgba(233, 220, 198, 0.22); }
