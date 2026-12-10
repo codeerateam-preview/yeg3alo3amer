@@ -32,10 +32,13 @@ and offers) is demo data supplied with the project brief.
 │   │   ├── theme.js           # dark/light theme with saved preference
 │   │   ├── nav.js             # sticky header, mobile drawer, active section, back to top
 │   │   ├── menu.js            # menu tabs, dish rows, category filtering
-│   │   ├── components.js      # featured dishes, offers, reviews, hours + open/closed
+│   │   ├── hours.js           # opening-hours logic (no DOM, unit-tested)
+│   │   ├── components.js      # featured dishes, offers, reviews, hours badge
 │   │   ├── reveal.js          # scroll reveal
 │   │   └── main.js            # entry point that wires the modules
 │   └── img/                   # hero, dish photos, restaurant interior, favicon
+├── tests/
+│   └── hours.test.mjs         # opening-hours unit tests (node tests/hours.test.mjs)
 ├── robots.txt
 └── sitemap.xml
 ```
@@ -51,6 +54,16 @@ python3 -m http.server 8080
 ```
 
 or `npx serve .`
+
+## Tests
+
+```bash
+node tests/hours.test.mjs
+```
+
+Covers the opening minute, the closing minute, the minute before and after
+midnight, the Friday 14:00–02:00 window, and the Cairo weekday for fixed UTC
+instants in both winter (UTC+2) and summer DST (UTC+3).
 
 ## Build
 

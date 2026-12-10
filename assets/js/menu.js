@@ -96,6 +96,9 @@ function renderCount() {
 }
 
 export function renderMenu() {
+  if (state.filter !== "all" && !CATEGORIES.some((category) => category.id === state.filter)) {
+    state.filter = "all";
+  }
   renderTabs();
   renderPanels();
   renderCount();

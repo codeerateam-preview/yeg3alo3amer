@@ -3,14 +3,16 @@
    Skipped entirely when the visitor prefers reduced motion.
    ========================================================================== */
 
+let observer = null;
+const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export function initReveal() {
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReduced || !("IntersectionObserver" in window)) {
+  if (reduceMotion() || !("IntersectionObserver" in window)) {
     document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
     return;
   }
 
-  const observer = new IntersectionObserver(
+  observer ??= new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;

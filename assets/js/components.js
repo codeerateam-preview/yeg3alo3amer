@@ -4,6 +4,7 @@
 
 import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js";
 import { getLang, t } from "./i18n.js";
+import { isOpenNow } from "./hours.js";
 
 const lang = () => getLang();
 const pick = (item, ar, en) => (lang() === "ar" ? item[ar] : item[en]);
@@ -98,46 +99,6 @@ export function renderReviews() {
 
 /* ---------- Opening hours ---------- */
 
-function cairoClock() {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Africa/Cairo",
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(new Date());
-
-  const get = (type) => parts.find((part) => part.type === type)?.value ?? "";
-  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const dayIndex = weekdays.indexOf(get("weekday"));
-  const hour = Number(get("hour")) % 24;
-  const minute = Number(get("minute"));
-  return { dayIndex, minutes: hour * 60 + minute };
-}
-
-function toMinutes(value) {
-  const [hours, minutes] = value.split(":").map(Number);
-  return hours * 60 + minutes;
-}
-
-function windowFor(dayIndex) {
-  const hours = dayIndex === 5 ? HOURS.friday : HOURS.weekdays;
-  return { open: toMinutes(hours.open), close: toMinutes(hours.close) };
-}
-
-export function isOpenNow() {
-  const { dayIndex, minutes } = cairoClock();
-  const today = windowFor(dayIndex);
-  const yesterday = windowFor((dayIndex + 6) % 7);
-
-  const inToday = minutes >= today.open && minutes < today.close;
-  /* A window that ends after midnight still belongs to the day before. */
-  const inLastNight = today.close > 1440 && minutes < today.close - 1440;
-  const inYesterday = yesterday.close > 1440 && minutes < yesterday.close - 1440;
-
-  return inToday || inLastNight || inYesterday;
-}
-
 export function renderHours() {
   const list = document.getElementById("hoursList");
   const status = document.getElementById("hoursStatus");
@@ -157,10 +118,23 @@ export function renderHours() {
     list.appendChild(wrapper);
   });
 
-  if (status && statusText) {
+  refreshHoursStatus();
+}
+
+/** Recompute the open/closed badge. Safe to call on a timer. */
+export function refreshHoursStatus() {
+  const status = document.getElementById("hoursStatus");
+  const statusText = document.getElementById("hoursStatusText");
+  if (!status || !statusText) return;
+
+  try {
     const open = isOpenNow();
     status.dataset.open = String(open);
     statusText.textContent = open ? t("hours.openNow") : t("hours.closedNow");
+    status.hidden = false;
+  } catch (error) {
+    /* If the Cairo clock cannot be read, show no claim at all rather than a wrong one. */
+    status.hidden = true;
   }
 }
 
