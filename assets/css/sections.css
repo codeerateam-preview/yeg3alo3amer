@@ -564,7 +564,12 @@
 
 .footer-links { display: grid; gap: 0.6rem; }
 
-.footer-links a { transition: color var(--dur) var(--ease), padding-inline-start var(--dur) var(--ease); }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: color var(--dur) var(--ease), padding-inline-start var(--dur) var(--ease);
+}
 
 .footer-links a:hover { color: var(--gold-300); padding-inline-start: 0.25rem; }
 

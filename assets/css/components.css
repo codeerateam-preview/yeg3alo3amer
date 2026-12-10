@@ -460,6 +460,7 @@
 /* Touch sizes: every control a thumb has to hit gets 44px, and the smallest
    phones give up the wordmark so the header still fits. */
 @media (max-width: 900px) {
+  .brand { min-height: 44px; align-items: center; }
   .lang-switch button { min-width: 44px; min-height: 44px; padding: 0 0.5rem; }
   .icon-btn { width: 44px; height: 44px; }
   .menu-tab { min-height: 44px; }
