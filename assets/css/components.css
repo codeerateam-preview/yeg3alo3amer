@@ -476,3 +476,11 @@
   .brand-tag { display: none; }
   .brand { min-width: 44px; min-height: 44px; justify-content: center; }
 }
+
+/* Touch sizes at every width: a pointer is not the only way in, and a 30px
+   link is a miss on a laptop trackpad too. */
+.lang-switch button { min-width: 44px; min-height: 44px; padding: 0 0.5rem; }
+.icon-btn { min-width: 44px; min-height: 44px; }
+.btn--sm { min-height: 44px; }
+.footer-links a,
+.footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
