@@ -678,10 +678,20 @@ html[lang="ar"] .hero__title { line-height: 1.36; }
   font-weight: 700;
   font-size: var(--step--1);
   box-shadow: var(--shadow-lg);
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease), opacity var(--dur) var(--ease), visibility var(--dur);
 }
 
 .wa-float:hover { transform: translateY(-3px); background: #19663f; }
+
+/* Steps out of the way when a card's own action row is underneath it. */
+.wa-float.is-away,
+.to-top.is-visible.is-away {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  pointer-events: none;
+}
 .wa-float .icon { width: 22px; height: 22px; }
 
 .wa-float__label { display: none; }
