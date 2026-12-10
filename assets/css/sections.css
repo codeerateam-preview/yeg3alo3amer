@@ -52,7 +52,7 @@
 
 .hero__title {
   font-size: var(--step-5);
-  line-height: 1.08;
+  line-height: 1.14;
   margin-bottom: var(--space-4);
   color: #fdf8ef;
 }
