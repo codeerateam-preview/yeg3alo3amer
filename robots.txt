@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hanaahafezramadan-lang.github.io/yeg3alo3amer/sitemap.xml
+Sitemap: https://codeerateam-preview.github.io/yeg3alo3amer/sitemap.xml
