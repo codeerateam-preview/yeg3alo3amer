@@ -73,10 +73,10 @@
 
 .amr__bubble {
   position: absolute;
-  inset-inline-start: 50%;
+  left: 50%;
   bottom: calc(100% - 4px);
   width: max-content;
-  max-width: min(15rem, 74vw);
+  max-width: min(15rem, 62vw);
   transform: translateX(-50%) translateY(6px);
   padding: 0.55rem 0.85rem;
   border-radius: 16px;
@@ -95,7 +95,7 @@
   content: "";
   position: absolute;
   top: 100%;
-  inset-inline-start: 50%;
+  left: 50%;
   translate: -50% 0;
   border: 8px solid transparent;
   border-top-color: var(--beige-100);
