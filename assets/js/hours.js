@@ -7,7 +7,7 @@
 
 import { HOURS } from "./data.js";
 
-export const CAIRO_TIME_ZONE = "Africa/Cairo";
+const CAIRO_TIME_ZONE = "Africa/Cairo";
 
 const MINUTES_PER_DAY = 1440;
 const FRIDAY = 5;

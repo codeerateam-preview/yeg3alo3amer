@@ -103,7 +103,3 @@ export function renderMenu() {
   renderPanels();
   renderCount();
 }
-
-export function initMenu() {
-  renderMenu();
-}

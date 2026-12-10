@@ -8,7 +8,7 @@ import { t } from "./i18n.js";
 
 const STORAGE_KEY = "y3a-theme";
 
-export function getTheme() {
+function getTheme() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
@@ -28,7 +28,7 @@ export function refreshThemeLabel() {
   if (button) button.setAttribute("aria-label", getTheme() === "dark" ? t("theme.toLight") : t("theme.toDark"));
 }
 
-export function setTheme(theme, { persist = true } = {}) {
+function setTheme(theme, { persist = true } = {}) {
   paint(theme);
   if (persist) {
     try {

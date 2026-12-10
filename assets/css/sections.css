@@ -319,6 +319,11 @@
 .gallery-item:hover figcaption,
 .gallery-item:focus-within figcaption { opacity: 1; }
 
+/* Touch screens have no hover, so the caption is always readable there. */
+@media (hover: none) {
+  .gallery-item figcaption { opacity: 1; }
+}
+
 /* ---------- Reviews ---------- */
 .reviews-grid {
   display: grid;
@@ -400,6 +405,8 @@
 
 .hours-row dt { font-weight: 700; font-family: var(--font-display); }
 .hours-row dd { margin: 0; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.hours-status[hidden] { display: none; }
 
 .hours-status {
   display: inline-flex;

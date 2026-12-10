@@ -267,7 +267,7 @@ const DICT = {
   },
 };
 
-export const LANGS = ["ar", "en"];
+const LANGS = ["ar", "en"];
 
 let currentLang = "ar";
 const listeners = new Set();
@@ -315,7 +315,7 @@ function applyDocumentMeta(lang) {
   if (ogLocale) ogLocale.setAttribute("content", lang === "ar" ? "ar_EG" : "en_US");
 }
 
-export function setLang(lang, { persist = true, notify = true } = {}) {
+function setLang(lang, { persist = true, notify = true } = {}) {
   currentLang = LANGS.includes(lang) ? lang : "ar";
   const root = document.documentElement;
   root.lang = currentLang;

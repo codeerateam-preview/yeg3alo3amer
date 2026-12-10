@@ -14,7 +14,7 @@ function dishById(id) {
   return DISHES.find((dish) => dish.id === id);
 }
 
-export function renderFeatured() {
+function renderFeatured() {
   const grid = document.getElementById("featuredGrid");
   if (!grid) return;
   grid.innerHTML = "";
@@ -42,7 +42,7 @@ export function renderFeatured() {
   });
 }
 
-export function renderOffers() {
+function renderOffers() {
   const grid = document.getElementById("offersGrid");
   if (!grid) return;
   grid.innerHTML = "";
@@ -74,7 +74,7 @@ function stars(count) {
   }).join("");
 }
 
-export function renderReviews() {
+function renderReviews() {
   const grid = document.getElementById("reviewsGrid");
   if (!grid) return;
   grid.innerHTML = "";
@@ -99,10 +99,8 @@ export function renderReviews() {
 
 /* ---------- Opening hours ---------- */
 
-export function renderHours() {
+function renderHours() {
   const list = document.getElementById("hoursList");
-  const status = document.getElementById("hoursStatus");
-  const statusText = document.getElementById("hoursStatusText");
   if (!list) return;
 
   list.innerHTML = "";
@@ -121,14 +119,14 @@ export function renderHours() {
   refreshHoursStatus();
 }
 
-/** Recompute the open/closed badge. Safe to call on a timer. */
-export function refreshHoursStatus() {
+/** Recompute the open/closed badge. Safe to call on a timer; `now` lets a test pin the clock. */
+export function refreshHoursStatus(now = new Date()) {
   const status = document.getElementById("hoursStatus");
   const statusText = document.getElementById("hoursStatusText");
   if (!status || !statusText) return;
 
   try {
-    const open = isOpenNow();
+    const open = isOpenNow(now);
     status.dataset.open = String(open);
     statusText.textContent = open ? t("hours.openNow") : t("hours.closedNow");
     status.hidden = false;

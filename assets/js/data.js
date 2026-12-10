@@ -4,15 +4,12 @@
    All figures are demo data supplied by the project brief.
    ========================================================================== */
 
+/* The single source for every contact link on the page. */
 export const CONTACT = {
   phone: "+201012345678",
-  phoneDisplay: "01012345678",
   whatsapp: "201012345678",
   email: "info@yeg3alo3amer.com",
-  addressAr: "شارع الهرم، الجيزة، مصر",
-  addressEn: "Haram Street, Giza, Egypt",
-  rating: "4.8",
-  reviewCount: "1,250",
+  mapsQuery: "شارع الهرم الجيزة",
 };
 
 export const CATEGORIES = [
@@ -96,9 +93,4 @@ export const REVIEWS = [
 export const HOURS = {
   weekdays: { ar: "السبت – الخميس", en: "Saturday – Thursday", open: "12:00", close: "01:00", openLabelAr: "12 ظهرًا", closeLabelAr: "1 صباحًا", openLabelEn: "12:00 PM", closeLabelEn: "1:00 AM" },
   friday: { ar: "الجمعة", en: "Friday", open: "14:00", close: "02:00", openLabelAr: "2 ظهرًا", closeLabelAr: "2 صباحًا", openLabelEn: "2:00 PM", closeLabelEn: "2:00 AM" },
-};
-
-export const WHATSAPP_MESSAGE = {
-  ar: "مرحبًا، عايز أطلب من يجعلو عامر.",
-  en: "Hello, I would like to order from Yeg3alo 3amer.",
 };
