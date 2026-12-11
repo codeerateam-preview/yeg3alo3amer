@@ -4,14 +4,14 @@
    built once so navigation never steals focus or re-flows the page.
    ========================================================================== */
 
-import { h, icon, clear, mount, toast, confirmAction, openLayer } from "./ui.js?v=r12120400";
-import { t, getLang, setLang } from "./i18n.js?v=r12120400";
-import * as api from "./api.js?v=r12120400";
-import { renderOverview } from "./views/overview.js?v=r12120400";
-import { renderMenu, renderCategories, renderOffers, renderGallery } from "./views/catalog.js?v=r12120400";
-import { renderOrders, renderReservations, renderReviews } from "./views/intake.js?v=r12120400";
-import { renderSettings, renderOrderingSettings } from "./views/settings.js?v=r12120400";
-import { renderActivity } from "./views/activity.js?v=r12120400";
+import { h, icon, clear, mount, toast, confirmAction, openLayer } from "./ui.js?v=r12121500";
+import { t, getLang, setLang } from "./i18n.js?v=r12121500";
+import * as api from "./api.js?v=r12121500";
+import { renderOverview } from "./views/overview.js?v=r12121500";
+import { renderMenu, renderCategories, renderOffers, renderGallery } from "./views/catalog.js?v=r12121500";
+import { renderOrders, renderReservations, renderReviews } from "./views/intake.js?v=r12121500";
+import { renderSettings, renderOrderingSettings } from "./views/settings.js?v=r12121500";
+import { renderActivity } from "./views/activity.js?v=r12121500";
 
 const ROUTES = [
   { id: "overview", group: "navMain", label: "overview", icon: "grid", render: renderOverview },

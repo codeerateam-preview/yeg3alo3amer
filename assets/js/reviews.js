@@ -12,9 +12,9 @@
    ?reviews=slow (slow response, shows the loading state for longer).
    ========================================================================== */
 
-import { reviews as storedReviews } from "./store.js?v=r12120400";
-import { getLang, t } from "./i18n.js?v=r12120400";
-import { initReveal } from "./reveal.js?v=r12120400";
+import { reviews as storedReviews } from "./store.js?v=r12121500";
+import { getLang, t } from "./i18n.js?v=r12121500";
+import { initReveal } from "./reveal.js?v=r12121500";
 
 const PAGE_SIZE = 4;
 const CLAMP_LIMIT = 150;

@@ -7,9 +7,9 @@
 import {
   api as clientApi, signOut as clientSignOut, currentUser, downloadBackup,
   uploadImage, validateImage, imageUrl, UPLOAD_LIMIT,
-} from "../../api-client.js?v=r12120400";
-import { t } from "./i18n.js?v=r12120400";
-import { rememberNames } from "./audit.js?v=r12120400";
+} from "../../api-client.js?v=r12121500";
+import { t } from "./i18n.js?v=r12121500";
+import { rememberNames } from "./audit.js?v=r12121500";
 
 export { downloadBackup, uploadImage, validateImage, imageUrl, UPLOAD_LIMIT };
 

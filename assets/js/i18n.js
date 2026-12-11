@@ -3,7 +3,7 @@
    Arabic is the default and the source text; English mirrors it exactly.
    ========================================================================== */
 
-import { CONTACT, HOURS } from "./data.js?v=r12120400";
+import { CONTACT, HOURS } from "./data.js?v=r12121500";
 
 const DICT = {
   ar: {
