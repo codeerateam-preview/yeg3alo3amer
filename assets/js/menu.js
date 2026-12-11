@@ -2,9 +2,9 @@
    Menu — category tabs and dish rows rendered from data.js
    ========================================================================== */
 
-import { getLang, t } from "./i18n.js?v=r12116000";
-import { categories as allCategories, menu as allDishes, canOrder, canReserve } from "./store.js?v=r12116000";
-import { addToCart } from "./cart.js?v=r12116000";
+import { getLang, t } from "./i18n.js?v=r12117400";
+import { categories as allCategories, menu as allDishes, canOrder, canReserve } from "./store.js?v=r12117400";
+import { addToCart } from "./cart.js?v=r12117400";
 
 const CATEGORIES = () => allCategories();
 const DISHES = () => allDishes();
@@ -25,7 +25,14 @@ function dishRow(dish) {
     : canReserve()
       ? `<a class="dish-row__action" href="#booking" data-goto-booking>${t("dish.reserve")}</a>`
       : "";
+  /* The owner uploads a photo in the dashboard, so the menu shows it: a small
+     square at the start of the row, and a quiet icon tile for dishes that have
+     no photo yet so every row keeps the same rhythm. */
+  const photo = dish.image
+    ? `<img src="${String(dish.image).replace(/"/g, "&quot;")}" alt="" width="56" height="56" loading="lazy" decoding="async">`
+    : `<svg class="icon" aria-hidden="true"><use href="#i-utensils"></use></svg>`;
   row.innerHTML = `
+    <div class="dish-row__thumb${dish.image ? "" : " dish-row__thumb--empty"}" aria-hidden="true">${photo}</div>
     <div class="dish-row__name">${name}</div>
     <div class="dish-row__price">${formatPrice(dish.price)}</div>
     <p class="dish-row__desc">${lang === "ar" ? dish.descAr : dish.descEn}</p>

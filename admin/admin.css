@@ -479,7 +479,10 @@ table.data .actions { display: flex; align-items: center; gap: 4px; justify-cont
 .cell-main { display: grid; gap: 2px; min-width: 0; }
 .cell-title { font-weight: 700; color: var(--ink); }
 .cell-sub { font-size: 12px; color: var(--muted); }
-.cell-truncate { max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A truncated cell has to be a box: on an inline span max-width is ignored and
+   a long Arabic review text stretches the table (and the whole page) instead. */
+.cell-truncate { display: inline-block; max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+table.data td, .record { min-width: 0; }
 .row-thumb { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--surface-3); border: 1px solid var(--line); }
 .row-thumb--empty { display: grid; place-items: center; color: var(--muted); }
 .row-thumb--empty .ico { width: 18px; height: 18px; }

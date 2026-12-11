@@ -6,7 +6,7 @@
 import { loadSiteSnapshot } from "../../api-client.js";
 import {
   CATEGORIES, CONTACT, DISHES, FEATURED, HOURS, OFFERS, REVIEWS,
-} from "./data.js?v=r12116000";
+} from "./data.js?v=r12117400";
 
 const local = {
   categories: CATEGORIES,

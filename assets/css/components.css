@@ -395,16 +395,36 @@
 /* ---------- Dish / menu row ---------- */
 .dish-row {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.35rem 1rem;
-  padding: 1.05rem 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.3rem 0.9rem;
+  padding: 1rem 0;
   border-bottom: 1px dashed var(--border-strong);
-  align-items: baseline;
+  align-items: start;
 }
 
 .dish-row:last-child { border-bottom: 0; }
 
+/* Photo slot: the picture uploaded in the dashboard, or a quiet tile so the
+   rows line up when some dishes have one and some do not. */
+.dish-row__thumb {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.dish-row__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dish-row__thumb .icon { width: 20px; height: 20px; opacity: 0.55; }
+
 .dish-row__name {
+  grid-column: 2;
   font-family: var(--font-display);
   font-size: var(--step-1);
   font-weight: 700;
@@ -415,6 +435,7 @@
 }
 
 .dish-row__price {
+  grid-column: 3;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--step-1);
@@ -423,7 +444,7 @@
 }
 
 .dish-row__desc {
-  grid-column: 1 / -1;
+  grid-column: 2 / -1;
   color: var(--text-muted);
   font-size: var(--step--1);
   max-width: 58ch;
@@ -502,6 +523,7 @@
    the secondary line, then the language switch, then the theme toggle. Both
    live in the drawer at these widths. */
 @media (max-width: 560px) {
+  .dish-row__thumb { width: 48px; height: 48px; border-radius: 10px; }
   .header-inner { gap: 0.6rem; }
   .brand { gap: 0.5rem; }
   .brand-tag { display: none; }
@@ -573,7 +595,7 @@
 }
 
 .dish-row__action {
-  grid-column: 1 / -1;
+  grid-column: 2 / -1;
   justify-self: start;
   margin-block-start: 0.5rem;
   padding: 0.35rem 0.9rem;

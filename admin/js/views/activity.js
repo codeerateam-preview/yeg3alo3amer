@@ -8,7 +8,7 @@ import { h, icon, fmtDateTime, emptyState, toast, busy } from "../ui.js";
 import { t, getLang } from "../i18n.js";
 import * as api from "../api.js";
 import { pageHead, dataTable, toolbar, filterSelect } from "./shared.js";
-import { describeAudit } from "./overview.js";
+import { describeAudit, actionLabel, tableLabel, knownNames } from "../audit.js";
 
 const ACTIONS = [
   "menu_items", "menu_categories", "offers", "reviews", "gallery", "orders", "reservations", "site_settings",
@@ -16,6 +16,18 @@ const ACTIONS = [
 
 export async function renderActivity({ navigate }) {
   let rows = await api.listAudit({ limit: 120 });
+  /* Names for the ids in the log: the lists the owner has open, plus the three
+     that carry customer names. Every list load remembers its own rows. */
+  await Promise.all([
+    api.list("menu").catch(() => []),
+    api.list("offers").catch(() => []),
+    api.list("gallery").catch(() => []),
+    api.list("categories").catch(() => []),
+    api.list("reviews").catch(() => []),
+    api.listOrders().catch(() => []),
+    api.listReservations().catch(() => []),
+  ]);
+  const names = knownNames();
   let filter = "all";
   const host = h("div", { class: "card" });
   const moreBtn = h("button", { class: "btn", type: "button" }, icon("chevron-down"), h("span", {}, t("loadMore")));
@@ -30,7 +42,7 @@ export async function renderActivity({ navigate }) {
         placeholder: "",
         filters: [filterSelect({
           value: filter, label: t("action"),
-          options: [{ value: "all", label: t("activityAll") }, ...ACTIONS.map((action) => ({ value: action, label: action }))],
+          options: [{ value: "all", label: t("activityAll") }, ...ACTIONS.map((action) => ({ value: action, label: tableLabel(`${action}.x`) }))],
           onChange: (value) => { filter = value; paint(); },
         })],
         count: getLang() === "en" ? `${list.length} rows` : `${list.length} سطر`,
@@ -41,14 +53,14 @@ export async function renderActivity({ navigate }) {
           { label: t("when"), render: (row) => h("div", { class: "cell-main" },
               h("span", { class: "cell-title" }, fmtDateTime(row.ts, getLang())),
               h("span", { class: "cell-sub" }, row.actor_email || row.actor || "—")) },
-          { label: t("action"), render: (row) => h("span", { class: "badge badge--gold" }, String(row.action)) },
-          { label: t("detail"), render: (row) => h("span", { class: "cell-sub" }, describeAudit(row)) },
+          { label: t("action"), render: (row) => h("span", { class: "badge badge--gold" }, actionLabel(row.action)) },
+          { label: t("detail"), render: (row) => h("span", { class: "cell-sub cell-truncate" }, describeAudit(row, names)) },
         ],
         rows: list,
         card: (row) => ({
-          title: describeAudit(row),
+          title: describeAudit(row, names),
           meta: [{ icon: "clock", text: fmtDateTime(row.ts, getLang()) }, { icon: "user", text: row.actor_email || row.actor || "—" }],
-          badge: h("span", { class: "badge" }, String(row.action).split(".")[0]),
+          badge: h("span", { class: "badge badge--gold" }, actionLabel(row.action)),
         }),
         empty: emptyState({ title: t("emptyTitle"), text: getLang() === "en" ? "Changes appear here as soon as anything is saved." : "أي تعديل بيتسجل هنا أول ما يتحفظ.", iconName: "history" }),
       }),

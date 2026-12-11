@@ -25,7 +25,6 @@ export function imageField({ value = "", onChange, library = [], label = null })
   let busyNow = false;
 
   const img = h("img", { alt: "" });
-  const previewWrap = h("div", { class: "image-preview", hidden: true }, img);
   const progressBar = h("div", { class: "progress__bar" });
   const progressWrap = h("div", { class: "progress", hidden: true }, progressBar);
   const status = h("div", { class: "upload-note" });
@@ -46,6 +45,23 @@ export function imageField({ value = "", onChange, library = [], label = null })
   const libraryBtn = h("button", { class: "btn btn--sm", type: "button" }, icon("image"), h("span", {}, t("library")));
 
   const bar = h("div", { class: "image-preview__bar" }, replaceBtn, libraryBtn, removeBtn, progressWrap, status);
+
+  /* The preview carries its own controls: once a dish has a photo the owner
+     must still be able to swap it, pick another from the library, or drop it
+     without hunting for the original dropzone. Dropping a file on the preview
+     replaces it, the same as the dropzone. */
+  const previewWrap = h("div", {
+    class: "image-preview",
+    hidden: true,
+    ondrop: (event) => {
+      event.preventDefault();
+      previewWrap.classList.remove("is-dragging");
+      const file = event.dataTransfer?.files?.[0];
+      if (file) startUpload(file);
+    },
+    ondragover: (event) => { event.preventDefault(); previewWrap.classList.add("is-dragging"); },
+    ondragleave: () => previewWrap.classList.remove("is-dragging"),
+  }, img, bar);
 
   const dropzone = h("label", {
     class: "dropzone",

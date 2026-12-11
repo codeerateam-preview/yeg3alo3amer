@@ -9,6 +9,9 @@ import { t, getLang } from "../i18n.js";
 import * as api from "../api.js";
 import { isOpenNow, readHours, rangeLabel } from "../hours.js";
 import { statusBadge, modeSwitch, pageHead, kpi, recordList } from "./shared.js";
+import { describeAudit } from "../audit.js";
+
+export { describeAudit };
 
 const DAY = 86_400_000;
 
@@ -123,39 +126,6 @@ export async function renderOverview({ navigate, refreshCounts }) {
       h("div", { class: "stack" }, modeCard, recentRes, feed),
     ),
   );
-}
-
-const ACTIONS = {
-  "menu_items.insert": ["أضاف صنف", "added a dish"],
-  "menu_items.update": ["عدّل صنف", "updated a dish"],
-  "menu_items.delete": ["حذف صنف", "deleted a dish"],
-  "menu_categories.insert": ["أضاف قسم", "added a category"],
-  "menu_categories.update": ["عدّل قسم", "updated a category"],
-  "menu_categories.delete": ["حذف قسم", "deleted a category"],
-  "offers.insert": ["أضاف عرض", "added an offer"],
-  "offers.update": ["عدّل عرض", "updated an offer"],
-  "offers.delete": ["حذف عرض", "deleted an offer"],
-  "reviews.insert": ["أضاف تقييم", "added a review"],
-  "reviews.update": ["عدّل تقييم", "updated a review"],
-  "reviews.delete": ["حذف تقييم", "deleted a review"],
-  "gallery.insert": ["أضاف صورة", "added a photo"],
-  "gallery.update": ["عدّل صورة", "updated a photo"],
-  "gallery.delete": ["حذف صورة", "deleted a photo"],
-  "orders.insert": ["طلب جديد", "new order"],
-  "orders.update": ["حدّث حالة طلب", "updated an order"],
-  "orders.delete": ["حذف طلب", "deleted an order"],
-  "reservations.insert": ["حجز جديد", "new booking"],
-  "reservations.update": ["حدّث حالة حجز", "updated a booking"],
-  "reservations.delete": ["حذف حجز", "deleted a booking"],
-  "site_settings.update": ["حدّث إعدادات الموقع", "updated the site settings"],
-};
-
-export function describeAudit(row) {
-  const pair = ACTIONS[row.action];
-  const label = pair ? pair[getLang() === "en" ? 1 : 0] : row.action;
-  const detail = String(row.detail || "");
-  const short = detail.includes(" -> ") ? detail.split(" -> ").slice(-1)[0] : detail;
-  return short ? `${label} — ${short}` : label;
 }
 
 function chart(orders, reservations) {

@@ -12,6 +12,11 @@ import { pageHead, dataTable, toolbar, filterSelect, confirmDelete, formModal, s
 const ui = { query: "", category: "all", state: "all" };
 
 export async function renderMenu({ navigate }) {
+  /* Arriving on the page always shows the whole menu: a search left over from
+     the last visit used to hide all thirteen dishes with the box off screen. */
+  ui.query = "";
+  ui.category = "all";
+  ui.state = "all";
   const [items, categories, offers, gallery, settings] = await Promise.all([
     api.list("menu"),
     api.list("categories"),

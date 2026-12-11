@@ -9,6 +9,7 @@ import {
   uploadImage, validateImage, imageUrl, UPLOAD_LIMIT,
 } from "../../api-client.js";
 import { t } from "./i18n.js";
+import { rememberNames } from "./audit.js";
 
 export { downloadBackup, uploadImage, validateImage, imageUrl, UPLOAD_LIMIT };
 
@@ -71,9 +72,20 @@ export const COLLECTIONS = {
   categories: "/api/admin/categories",
 };
 
+const NAME_OF = {
+  menu: (row) => row.ar || row.en,
+  categories: (row) => row.ar || row.en,
+  offers: (row) => row.ar || row.en,
+  reviews: (row) => row.name_ar || row.name_en,
+  gallery: (row) => row.caption_ar || row.caption_en,
+};
+
 export async function list(kind) {
   const out = await api(COLLECTIONS[kind]);
-  return out.rows || [];
+  const rows = out.rows || [];
+  const pick = NAME_OF[kind];
+  if (pick) rememberNames(rows.map((row) => [row.id, pick(row)]));
+  return rows;
 }
 
 export async function create(kind, body) {
@@ -93,7 +105,9 @@ export async function remove(kind, id) {
 /* ---------- orders, reservations, log ---------- */
 
 export async function listOrders() {
-  return (await api("/api/admin/orders")).rows || [];
+  const rows = (await api("/api/admin/orders")).rows || [];
+  rememberNames(rows.map((row) => [row.id, row.customer_name]));
+  return rows;
 }
 
 export async function setOrderStatus(id, status) {
@@ -105,7 +119,9 @@ export async function deleteOrder(id) {
 }
 
 export async function listReservations() {
-  return (await api("/api/admin/reservations")).rows || [];
+  const rows = (await api("/api/admin/reservations")).rows || [];
+  rememberNames(rows.map((row) => [row.id, row.name]));
+  return rows;
 }
 
 export async function setReservationStatus(id, status) {
