@@ -3,7 +3,7 @@
    Arabic is the default and the source text; English mirrors it exactly.
    ========================================================================== */
 
-import { CONTACT, HOURS } from "./data.js?v=r12110250";
+import { CONTACT, HOURS } from "./data.js?v=r12110300";
 
 const DICT = {
   ar: {
@@ -12,6 +12,7 @@ const DICT = {
 
     "a11y.skip": "تخطَّ إلى المحتوى",
     "a11y.toTop": "رجوع لأعلى",
+    "a11y.quickTools": "أدوات سريعة",
 
     "brand.home": "يجعلو عامر — الصفحة الرئيسية",
     "brand.name": "يجعلو عامر",
@@ -166,6 +167,7 @@ const DICT = {
 
     "a11y.skip": "Skip to content",
     "a11y.toTop": "Back to top",
+    "a11y.quickTools": "Quick actions",
 
     "brand.home": "Yeg3alo 3amer — home",
     "brand.name": "Yeg3alo 3amer",

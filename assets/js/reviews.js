@@ -12,8 +12,8 @@
    ?reviews=slow (slow response, shows the loading state for longer).
    ========================================================================== */
 
-import { REVIEWS } from "./data.js?v=r12110250";
-import { getLang, t } from "./i18n.js?v=r12110250";
+import { REVIEWS } from "./data.js?v=r12110300";
+import { getLang, t } from "./i18n.js?v=r12110300";
 
 const PAGE_SIZE = 4;
 const CLAMP_LIMIT = 150;
