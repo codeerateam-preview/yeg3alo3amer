@@ -22,7 +22,7 @@ no server of ours to keep alive.
 
 The public API shape is unchanged, which is why the frontend needs three small
 edits and nothing else: `api` from `api-client.js` instead of the local helper in
-`admin/admin.js`, `loadSiteSnapshot()` in `store.js`, and `submitOrder()` /
+`admin/js/` (the dashboard shell and its views), `loadSiteSnapshot()` in `store.js`, and `submitOrder()` /
 `submitReservation()` in `cart.js` / `booking.js`. See api-contract.md §7.
 
 Until `BACKEND.url` and `BACKEND.anonKey` in `api-client.js` are set, the site
@@ -130,7 +130,7 @@ every endpoint, and `DEPLOY.md` holds the seven setup steps and the honest cost.
 
 Frontend wiring done on top of that client:
 
-- `admin/admin.js` imports `api` and `downloadBackup` from `../api-client.js`;
+- `admin/js/api.js` wraps `api` and `downloadBackup` from `../api-client.js`;
   the backup control is a button that saves `y3a-backup-YYYY-MM-DD.json`.
 - `assets/js/store.js` calls `loadSiteSnapshot()` and still falls back to the
   bundled content when the backend is unreachable or not configured.
