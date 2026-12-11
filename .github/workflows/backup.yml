@@ -1,0 +1,52 @@
+# Nightly database dump.
+#
+# The Supabase free plan has no automated backups, so this workflow is the
+# backup. It runs pg_dump against the project and keeps the file as a workflow
+# artifact for 90 days.
+#
+# Setup (see DEPLOY.md step 6): add a repository secret SUPABASE_DB_URL with the
+# project's "Session pooler" connection URI, password included.
+
+name: Database backup
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 02:17 UTC, 04:17 in Cairo
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the secret is configured
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DB_URL" ]; then
+            echo "::error::SUPABASE_DB_URL is not set. Add it in Settings → Secrets and variables → Actions (DEPLOY.md step 6)."
+            exit 1
+          fi
+
+      - name: Install the PostgreSQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client
+
+      - name: Dump the database
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          stamp="$(date -u +%Y-%m-%d)"
+          pg_dump --no-owner --no-privileges --format=custom \
+            --file="yeg3alo3amer-${stamp}.dump" "$DB_URL"
+          # a dump that cannot be listed is not a backup
+          pg_restore --list "yeg3alo3amer-${stamp}.dump" > /dev/null
+          ls -lh "yeg3alo3amer-${stamp}.dump"
+
+      - name: Keep it
+        uses: actions/upload-artifact@v4
+        with:
+          name: yeg3alo3amer-dump-${{ github.run_id }}
+          path: "*.dump"
+          retention-days: 90
+          if-no-files-found: error

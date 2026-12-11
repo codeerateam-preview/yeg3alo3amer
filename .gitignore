@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# tooling
+node_modules/
+supabase/.temp/
+*.dump
+
+# databases and uploads from the old local server
+server/data/
+server/uploads/
+
+# editors and OS noise
+.DS_Store
+.vscode/
+.idea/

@@ -2,7 +2,34 @@
 
 Branch: `main` · Last commit at the time of writing: see `git log --oneline -1`
 Live (static frontend only): https://codeerateam-preview.github.io/yeg3alo3amer/
-Dashboard (only on the running Node server): `/admin/`
+Dashboard: `/admin/`, once the two values in `api-client.js` are filled in.
+
+---
+
+## Backend replaced — read this before the rest of the file
+
+The Node + SQLite server under `server/` is **gone**. It could never be the
+production backend: GitHub Pages runs no Node, and a free host that can run it
+either wipes the disk on restart (SQLite loses everything) or asks for a card.
+The database now lives in **Supabase** — managed PostgreSQL, free plan, no card,
+no server of ours to keep alive.
+
+- `supabase/migrations/` — schema, row level security, the intake functions, seed
+- `api-contract.md` — every endpoint, its shape and its authorization rule
+- `api-client.js` — the same `/api/...` calls the frontend already makes, answered by Supabase
+- `DEPLOY.md` — the one-time setup, the backup job and the honest running cost
+- `supabase/tests/` — 28 database checks against a real PostgreSQL, 15 client-mapping checks
+
+The public API shape is unchanged, which is why the frontend needs three small
+edits and nothing else: `api` from `api-client.js` instead of the local helper in
+`admin/admin.js`, `loadSiteSnapshot()` in `store.js`, and `submitOrder()` /
+`submitReservation()` in `cart.js` / `booking.js`. See api-contract.md §7.
+
+Until `BACKEND.url` and `BACKEND.anonKey` in `api-client.js` are set, the site
+keeps falling back to `data.js` and the dashboard cannot sign in — the same
+behaviour as before, for the same reason (no backend reachable).
+
+Everything below this line describes the frontend and is still accurate.
 
 ## What is done and pushed
 
@@ -25,17 +52,9 @@ Dashboard (only on the running Node server): `/admin/`
    time, note; client validation; `POST /api/public/reservations` when a backend
    answers; a WhatsApp message from `ordering.reservationMessageAr/En`; copy that
    says the booking waits for the restaurant to confirm.
-5. **Backend (already built and tested).** `server/` — Node, no dependencies:
-   - `index.js` static server + router, `/`, `/admin/`, `/uploads/`
-   - `db.js` SQLite via `node:sqlite`, schema for users, sessions, settings,
-     categories, menu_items, offers, reviews, gallery, orders, reservations,
-     audit; scrypt password hashing; hour labels derived from the stored times
-   - `core.js` bootstrap, env config, origin allowlist (own host always allowed)
-   - `routes.js` public API + admin API (session + role admin, mutations also
-     require an allowed origin)
-   - `throttle.js` 8 failed logins per IP+account per 15 minutes
-   - `seed.js` seeds menu, offers, reviews and gallery from the existing content
-   - `test/api.test.mjs` 18 tests, all passing
+5. ~~**Backend (already built and tested).** `server/`~~ — **superseded, see the
+   section at the top.** The Node + SQLite server was removed. The same API
+   shape is now served by Supabase: `supabase/migrations/` and `api-client.js`.
 6. **Admin dashboard.** `admin/` — login, overview counts computed from the
    database, mode switch, CRUD for menu (image upload, availability, hidden,
    sort), offers (people, items, featured, active, sort), reviews (publish gate,
@@ -73,21 +92,21 @@ PORT=8099 DB_FILE=/tmp/y3.db SITE_ROOT=. node server/index.js
 ```
 
 Then open `http://127.0.0.1:8099/` and `http://127.0.0.1:8099/admin/`.
-Tests: `node --test server/test/api.test.mjs` (18) and `node tests/hours.test.mjs` (38).
+
+There is no longer a local server to start: any static server does
+(`python3 -m http.server 8080`). The database is remote.
+Tests: `node tests/hours.test.mjs` (38), `node supabase/tests/client.test.mjs` (15),
+and `python3 supabase/tests/run_tests.py <postgres-dsn>` (28).
 
 ## What is NOT done
 
-- **Hosting.** GitHub Pages cannot run Node or keep a database. The backend is
-  built and tested but not deployed anywhere, because standing it up needs an
-  account created with Hanaa's email plus a verification click. Whoever takes
-  the backend half should pick the free-tier host and database, deploy `server/`,
-  set `ADMIN_EMAIL`/`ADMIN_PASSWORD`/`ALLOWED_ORIGINS`, mount a persistent disk
-  for the SQLite file, and then set `API_BASE` in `assets/js/config.js` to that
-  origin. No paid service was used or committed to.
+- **The Supabase project itself.** The schema and the API are written and
+  tested, but no project exists yet: creating one needs Hanaa's email and a
+  verification click. `DEPLOY.md` is the exact seven-step runbook; the two values
+  it produces go into `api-client.js`. No paid service was used or committed to.
 - **Logo upload** in site settings is not implemented (the header is a text
   wordmark).
-- The dashboard is not reachable on the Pages domain; it only exists on a
-  running server.
+- The dashboard's sign-in is only live once the Supabase project exists.
 - Screenshots of the dashboard in this repo were taken against a local server
   with test data.
 

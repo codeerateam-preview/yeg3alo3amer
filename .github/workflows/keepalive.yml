@@ -1,0 +1,41 @@
+# One real request a day so the free Supabase project does not pause itself
+# after a week of silence. A paused project serves nothing until someone opens
+# the Supabase dashboard and restores it.
+#
+# Setup (see DEPLOY.md step 7): add two repository VARIABLES — not secrets, both
+# values are public — named SUPABASE_URL and SUPABASE_ANON_KEY.
+# Without them this job does nothing and says so.
+
+name: Keep the project awake
+
+on:
+  schedule:
+    - cron: "23 6 * * *"   # 06:23 UTC, 08:23 in Cairo
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the public snapshot function
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::warning::SUPABASE_URL or SUPABASE_ANON_KEY is not set, so the project was not pinged (DEPLOY.md step 7)."
+            exit 0
+          fi
+          code=$(curl -s -o /tmp/snapshot.json -w "%{http_code}" \
+            -X POST "${SUPABASE_URL}/rest/v1/rpc/site_snapshot" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            -H "content-type: application/json" -d '{}')
+          echo "HTTP ${code}"
+          # a paused project answers nothing useful, which is exactly what we want to hear about
+          if [ "$code" != "200" ]; then
+            echo "::error::The project did not answer with 200. It may be paused or misconfigured."
+            cat /tmp/snapshot.json
+            exit 1
+          fi
+          head -c 200 /tmp/snapshot.json; echo

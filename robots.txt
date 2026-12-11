@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 Sitemap: https://codeerateam-preview.github.io/yeg3alo3amer/sitemap.xml
