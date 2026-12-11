@@ -121,7 +121,7 @@ and `python3 supabase/tests/run_tests.py <postgres-dsn>` (28).
 - Reviews in the seed data are the same invented names that were already on the
   site. They are not real customer reviews and must not be presented as such.
 
-## Update: the backend is now Supabase (commit 335f4ca and later)
+## Update: the backend is now Supabase
 
 The Node + SQLite server is gone on purpose. `api-client.js` at the repo root
 now holds the backend URL and the public key and answers the same `/api/...`
@@ -149,7 +149,7 @@ Still to do:
 - The image field in the dashboard editors is still a path text box. The upload
   endpoint (`POST /api/admin/upload` with `{ dataUrl }`) exists in the client
   but no file picker is wired to it yet.
-- The committed `server/data/y3a.db` was removed in 335f4ca, but it is still in
-  the history of the public repo. Its contents were test rows and a hash for a
-  test password. If that matters to you, the history needs a rewrite; the
-  Supabase keys are new and unaffected.
+- The committed `server/data/y3a.db` was removed and then purged from the whole
+  git history with `git filter-branch`, and `main` was force-pushed. Every
+  commit hash on `main` changed. `server/data/`, `*.db`, `*.db-shm` and
+  `*.db-wal` are in `.gitignore`. Anyone with an old clone must re-clone.
