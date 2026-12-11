@@ -229,6 +229,35 @@ export function readSettings(db) {
   return out;
 }
 
+/* Her page copy never retypes a time: the labels are derived from the stored
+   times, so editing 12:00 to 13:00 changes "12 ظهرًا" to "1 مساءً" everywhere. */
+export function formatHourLabel(time, lang = "ar") {
+  const [h, m] = String(time || "").split(":").map(Number);
+  if (Number.isNaN(h)) return String(time || "");
+  const mins = m ? `:${String(m).padStart(2, "0")}` : "";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  if (lang === "en") return `${h12}${mins} ${h < 12 ? "AM" : "PM"}`;
+  const part = h === 12 ? "ظهرًا" : h > 12 ? "مساءً" : "صباحًا";
+  return `${h12}${mins} ${part}`;
+}
+
+export function withHourLabels(hours) {
+  if (!hours || typeof hours !== "object") return hours;
+  const out = { ...hours };
+  for (const key of ["weekdays", "friday"]) {
+    const row = out[key];
+    if (!row || typeof row !== "object") continue;
+    out[key] = {
+      ...row,
+      openLabelAr: formatHourLabel(row.open, "ar"),
+      closeLabelAr: formatHourLabel(row.close, "ar"),
+      openLabelEn: formatHourLabel(row.open, "en"),
+      closeLabelEn: formatHourLabel(row.close, "en"),
+    };
+  }
+  return out;
+}
+
 export function writeSettings(db, patch, actor = "system") {
   const stamp = nowIso();
   const upsert = db.prepare(
@@ -236,7 +265,8 @@ export function writeSettings(db, patch, actor = "system") {
   );
   for (const [key, value] of Object.entries(patch || {})) {
     if (!(key in DEFAULT_SETTINGS)) continue;
-    upsert.run(key, JSON.stringify(value), stamp);
+    const stored = key === "hours" ? withHourLabels(value) : value;
+    upsert.run(key, JSON.stringify(stored), stamp);
     audit(db, actor, `settings.${key}`, "updated");
   }
 }

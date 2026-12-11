@@ -60,6 +60,7 @@ const S = {
     signOut: "Sign out", wrongLogin: "Wrong email or password", overview: "Overview", menu: "Menu",
     offers: "Offers", reviews: "Reviews", gallery: "Gallery", orders: "Orders", reservations: "Reservations",
     settings: "Settings", add: "Add", edit: "Edit", del: "Delete", save: "Save", cancel: "Cancel",
+    hours: "Opening hours", hoursOpen: "Opens", hoursClose: "Closes", weekdays: "Saturday – Thursday", friday: "Friday",
     confirmDelete: "Delete this record?", saved: "Saved", failed: "Something went wrong, try again",
     empty: "Nothing here yet", loading: "Loading…", cMenu: "Menu items", cOffers: "Active offers",
     cReviews: "Reviews", cPublished: "Published reviews", cRating: "Average rating", cOrders: "Recorded orders",

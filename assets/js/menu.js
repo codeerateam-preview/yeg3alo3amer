@@ -2,9 +2,9 @@
    Menu — category tabs and dish rows rendered from data.js
    ========================================================================== */
 
-import { getLang, t } from "./i18n.js?v=r12110710";
-import { categories as allCategories, menu as allDishes, canOrder, canReserve } from "./store.js?v=r12110710";
-import { addToCart } from "./cart.js?v=r12110710";
+import { getLang, t } from "./i18n.js?v=r12110712";
+import { categories as allCategories, menu as allDishes, canOrder, canReserve } from "./store.js?v=r12110712";
+import { addToCart } from "./cart.js?v=r12110712";
 
 const CATEGORIES = () => allCategories();
 const DISHES = () => allDishes();
