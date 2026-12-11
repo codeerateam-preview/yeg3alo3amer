@@ -12,8 +12,9 @@
    ?reviews=slow (slow response, shows the loading state for longer).
    ========================================================================== */
 
-import { REVIEWS } from "./data.js?v=r12110500";
-import { getLang, t } from "./i18n.js?v=r12110500";
+import { REVIEWS } from "./data.js?v=r12110600";
+import { getLang, t } from "./i18n.js?v=r12110600";
+import { initReveal } from "./reveal.js?v=r12110600";
 
 const PAGE_SIZE = 4;
 const CLAMP_LIMIT = 150;
@@ -229,6 +230,10 @@ function renderInto(app) {
         : `<p class="reviews-end">${t("reviews.allShown")}</p>`}
     </div>
   `;
+
+  /* Cards are created after the page's first reveal pass, so hand the new
+     nodes to the observer or they would stay at opacity 0. */
+  initReveal();
 }
 
 /** Publish the computed rating wherever the page states it. */
