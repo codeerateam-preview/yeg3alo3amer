@@ -30,10 +30,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css?v=r12110735">
-<link rel="stylesheet" href="assets/css/base.css?v=r12110735">
-<link rel="stylesheet" href="assets/css/components.css?v=r12110735">
-<link rel="stylesheet" href="assets/css/sections.css?v=r12110735">
+<link rel="stylesheet" href="assets/css/tokens.css?v=r12115600">
+<link rel="stylesheet" href="assets/css/base.css?v=r12115600">
+<link rel="stylesheet" href="assets/css/components.css?v=r12115600">
+<link rel="stylesheet" href="assets/css/sections.css?v=r12115600">
 <script>
   (function () {
     try {
@@ -174,9 +174,9 @@
       <span class="brand-mark" aria-hidden="true">
         <svg><use href="#i-utensils"></use></svg>
       </span>
-      <span>
+      <span class="brand-text">
         <span class="brand-name" data-i18n="brand.name">يجعلو عامر</span>
-        <span class="brand-tag" data-i18n="brand.tag">اللمة تحلى والأكل يعمر</span>
+        <span class="brand-tag" data-i18n="brand.nameEn">Yeg3alo 3amer</span>
       </span>
     </a>
 
@@ -193,18 +193,18 @@
     </nav>
 
     <div class="header-actions">
-      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.group">
+      <div class="lang-switch header-lang" role="group" aria-label="اللغة" data-i18n-attr="aria-label:lang.group">
         <button type="button" data-lang-btn="ar" aria-pressed="true">ع</button>
         <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
       </div>
+      <button type="button" class="icon-btn header-theme" data-theme-toggle aria-pressed="false" aria-label="الوضع الليلي">
+        <svg class="icon" aria-hidden="true"><use href="#i-moon" data-theme-icon></use></svg>
+      </button>
       <button type="button" class="icon-btn cart-btn" data-cart-open aria-label="سلة الطلب" data-i18n-attr="aria-label:cart.open">
         <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>
         <span class="cart-btn__count" id="cartCount" hidden></span>
       </button>
-      <button type="button" class="icon-btn" id="themeToggle" aria-pressed="false" aria-label="الوضع الليلي">
-        <svg class="icon" aria-hidden="true"><use href="#i-moon" id="themeIconUse"></use></svg>
-      </button>
-      <a class="btn btn--sm" href="#menu" data-i18n="nav.viewMenu">عرض المنيو</a>
+      <a class="btn btn--sm header-cta" href="#menu" data-i18n="nav.viewMenu">عرض المنيو</a>
       <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="القائمة" data-i18n-attr="aria-label:nav.open">
         <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
       </button>
@@ -222,7 +222,7 @@
       <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
     </button>
   </div>
-  <div>
+  <div class="mobile-nav__body">
     <ul>
       <li><a href="#menu" data-nav-link data-i18n="nav.menu">المنيو</a></li>
       <li><a href="#about" data-nav-link data-i18n="nav.about">عن المطعم</a></li>
@@ -232,6 +232,16 @@
       <li><a href="#reviews" data-nav-link data-i18n="nav.reviews">التقييمات</a></li>
       <li><a href="#visit" data-nav-link data-i18n="nav.visit">الموقع</a></li>
     </ul>
+    <div class="mobile-nav__controls">
+      <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-attr="aria-label:lang.group">
+        <button type="button" data-lang-btn="ar" aria-pressed="true">ع</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="drawer-theme" data-theme-toggle aria-pressed="false" aria-label="الوضع الليلي">
+        <svg class="icon" aria-hidden="true"><use href="#i-moon" data-theme-icon></use></svg>
+        <span data-i18n="theme.label">المظهر</span>
+      </button>
+    </div>
     <div class="mobile-nav__foot">
       <a class="btn btn--block" href="#menu" data-nav-link data-i18n="nav.viewMenu">عرض المنيو</a>
       <a class="btn btn--ghost btn--block" href="https://wa.me/201012345678" target="_blank" rel="noopener" data-wa-link data-i18n="cta.order">اطلب على واتساب</a>
@@ -548,6 +558,6 @@
   <p style="padding:1rem;text-align:center">المنيو والعروض محتاجين JavaScript. اتصل بينا على 01012345678.</p>
 </noscript>
 
-<script type="module" src="assets/js/main.js?v=r12110735"></script>
+<script type="module" src="assets/js/main.js?v=r12115600"></script>
 </body>
 </html>

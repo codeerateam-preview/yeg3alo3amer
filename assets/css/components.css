@@ -111,18 +111,31 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* The header is one row that never wraps. The wordmark keeps its full width at
+   every viewport and the controls around it give way instead, so «يجعلو عامر»
+   is never clipped, shrunk or hidden. */
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: clamp(0.75rem, 1.5vw, 1.75rem);
   min-height: var(--header-h);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
+  flex: 0 0 auto;
   margin-inline-end: auto;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
 }
 
 .brand-mark {
@@ -142,26 +155,31 @@
 :root[data-theme="dark"] .brand-mark svg { color: var(--brown-900); }
 
 .brand-name {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.15;
   display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .brand-tag {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
-  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.primary-nav { display: none; }
+.primary-nav { display: none; min-width: 0; }
 
 .primary-nav ul {
   display: flex;
   align-items: center;
-  gap: clamp(0.5rem, 1.6vw, 1.35rem);
+  flex-wrap: nowrap;
+  gap: clamp(0.1rem, 1vw, 1.15rem);
 }
 
 .primary-nav a {
@@ -169,9 +187,10 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.35rem;
+  padding: 0 0.4rem;
   font-size: var(--step--1);
   font-weight: 600;
+  white-space: nowrap;
   color: var(--text-muted);
   transition: color var(--dur) var(--ease);
 }
@@ -194,9 +213,15 @@
 .primary-nav a:hover::after,
 .primary-nav a[aria-current="true"]::after { transform: scaleX(1); }
 
-.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
 
-.header-actions .btn { display: none; }
+/* A second "view menu" button; it only appears once the row has room for it. */
+.header-cta { display: none; }
 
 .nav-toggle { display: inline-flex; }
 
@@ -248,13 +273,51 @@
 
 .mobile-nav a:hover { color: var(--accent); padding-inline-start: 0.5rem; }
 
-.mobile-nav__foot { display: grid; gap: 0.6rem; align-self: end; }
+.mobile-nav__body {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  min-height: 0;
+}
 
-@media (min-width: 900px) {
+/* Language and theme live in the drawer at the widths where the header cannot
+   hold them without crowding the wordmark. */
+.mobile-nav__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.drawer-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.drawer-theme .icon { width: 18px; height: 18px; }
+
+.mobile-nav__foot { display: grid; gap: 0.6rem; padding-top: var(--space-4); }
+
+/* The seven links and the controls need roughly 940px of row, so the drawer
+   carries navigation below that width. */
+@media (min-width: 1024px) {
   .primary-nav { display: block; }
   .nav-toggle { display: none; }
-  .header-actions .btn { display: inline-flex; }
   .mobile-nav { display: none; }
+}
+
+@media (min-width: 1200px) {
+  .header-cta { display: inline-flex; }
 }
 
 /* ---------- Rating badge ---------- */
@@ -434,17 +497,25 @@
   margin-bottom: 0.25rem;
 }
 
-/* ---------- Small-screen header ---------- */
+/* ---------- Small-screen header ----------
+   The wordmark is the last thing to give way, so the row keeps it and drops
+   the secondary line, then the language switch, then the theme toggle. Both
+   live in the drawer at these widths. */
 @media (max-width: 560px) {
-  .header-inner { gap: 0.4rem; }
-  .brand { gap: 0.5rem; min-width: 0; }
+  .header-inner { gap: 0.6rem; }
+  .brand { gap: 0.5rem; }
   .brand-tag { display: none; }
-  .brand-name { font-size: 0.98rem; white-space: nowrap; }
-  .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
-  .brand-mark svg { width: 20px; height: 20px; }
-  .header-actions { gap: 0.3rem; }
-  .lang-switch button { padding: 0.3rem 0.55rem; }
-  .icon-btn { width: 40px; height: 40px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 11px; }
+  .brand-mark svg { width: 21px; height: 21px; }
+  .header-actions { gap: 0.5rem; }
+}
+
+@media (max-width: 560px) {
+  .header-lang { display: none; }
+}
+
+@media (max-width: 419px) {
+  .header-theme { display: none; }
 }
 
 /* Touch sizes: every control a thumb has to hit gets 44px, and the smallest
@@ -457,12 +528,6 @@
   .footer-links a,
   .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
   .mobile-nav a { min-height: 48px; }
-}
-
-@media (max-width: 380px) {
-  .brand-name,
-  .brand-tag { display: none; }
-  .brand { min-width: 44px; min-height: 44px; justify-content: center; }
 }
 
 /* Touch sizes at every width: a pointer is not the only way in, and a 30px

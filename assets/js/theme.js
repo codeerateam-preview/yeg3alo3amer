@@ -4,7 +4,7 @@
    never flashes the wrong theme; this module only handles toggling.
    ========================================================================== */
 
-import { t } from "./i18n.js?v=r12110735";
+import { t } from "./i18n.js?v=r12115600";
 
 const STORAGE_KEY = "y3a-theme";
 
@@ -12,20 +12,27 @@ function getTheme() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
+/* The header and the mobile drawer both carry a toggle, so every control is
+   found by attribute rather than by a single id. */
 function paint(theme) {
   document.documentElement.dataset.theme = theme;
-  const button = document.getElementById("themeToggle");
-  const use = document.getElementById("themeIconUse");
-  if (button) button.setAttribute("aria-pressed", String(theme === "dark"));
-  if (use) use.setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
+  const dark = theme === "dark";
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(dark));
+  });
+  document.querySelectorAll("[data-theme-icon]").forEach((use) => {
+    use.setAttribute("href", dark ? "#i-sun" : "#i-moon");
+  });
   refreshThemeLabel();
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#17140f" : "#24201C");
+  if (meta) meta.setAttribute("content", dark ? "#17140f" : "#24201C");
 }
 
 export function refreshThemeLabel() {
-  const button = document.getElementById("themeToggle");
-  if (button) button.setAttribute("aria-label", getTheme() === "dark" ? t("theme.toLight") : t("theme.toDark"));
+  const label = getTheme() === "dark" ? t("theme.toLight") : t("theme.toDark");
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.setAttribute("aria-label", label);
+  });
 }
 
 function setTheme(theme, { persist = true } = {}) {
@@ -41,9 +48,9 @@ function setTheme(theme, { persist = true } = {}) {
 
 export function initTheme() {
   paint(getTheme());
-  const button = document.getElementById("themeToggle");
-  if (!button) return;
-  button.addEventListener("click", () => {
-    setTheme(getTheme() === "dark" ? "light" : "dark");
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      setTheme(getTheme() === "dark" ? "light" : "dark");
+    });
   });
 }

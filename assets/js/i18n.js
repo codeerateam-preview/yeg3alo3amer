@@ -3,7 +3,7 @@
    Arabic is the default and the source text; English mirrors it exactly.
    ========================================================================== */
 
-import { CONTACT, HOURS } from "./data.js?v=r12110735";
+import { CONTACT, HOURS } from "./data.js?v=r12115600";
 
 const DICT = {
   ar: {
@@ -32,6 +32,7 @@ const DICT = {
     "nav.close": "إغلاق",
 
     "lang.group": "اللغة",
+    "theme.label": "المظهر",
     "theme.toDark": "الوضع الليلي",
     "theme.toLight": "الوضع النهاري",
     "cta.order": "اطلب على واتساب",
@@ -221,6 +222,7 @@ const DICT = {
     "nav.close": "Close",
 
     "lang.group": "Language",
+    "theme.label": "Theme",
     "theme.toDark": "Switch to dark mode",
     "theme.toLight": "Switch to light mode",
     "cta.order": "Order on WhatsApp",

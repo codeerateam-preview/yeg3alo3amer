@@ -240,6 +240,16 @@ export async function api(path, { method = "GET", body } = {}) {
 
   if (path === "/api/admin/backup") return rpc("admin_backup", {}, { auth: true });
 
+  /* ----- change log (readable by an admin through row level security) ----- */
+  if (path === "/api/admin/audit") {
+    const limit = Math.min(Math.max(Number(body?.limit) || 100, 1), 500);
+    const params = [`select=*`, `order=ts.desc`, `limit=${limit}`];
+    if (body?.before) params.push(`ts=lt.${q(body.before)}`);
+    if (body?.action) params.push(`action=eq.${q(body.action)}`);
+    if (body?.id) params.push(`detail=like.${q(`${body.id}%`)}`);
+    return { rows: await rest(`audit_log?${params.join("&")}`) };
+  }
+
   if (path === "/api/admin/password" && method === "POST") {
     // Re-authenticate with the current password, then set the new one. The
     // password itself is only ever sent to Supabase Auth over TLS.
@@ -351,6 +361,71 @@ export async function submitReservation(reservation) {
 }
 
 export const isConfigured = configured;
+
+/* ---------- photos ----------
+   The dashboard's image field uploads the raw file to the public `media`
+   bucket, signed in as the admin. XMLHttpRequest, not fetch, because it is the
+   only browser API that reports upload progress, and a 4 MB photo over a phone
+   connection needs a progress bar. */
+
+export const UPLOAD_LIMIT = 4 * 1024 * 1024;
+export const UPLOAD_TYPES = ["image/png", "image/jpeg", "image/webp"];
+
+export function validateImage(file) {
+  if (!file) return "no file";
+  if (!UPLOAD_TYPES.includes(file.type)) return "type";
+  if (file.size > UPLOAD_LIMIT) return "size";
+  return null;
+}
+
+export async function uploadImage(file, onProgress) {
+  if (!configured()) throw new Error("The backend is not configured yet (see DEPLOY.md).");
+  const problem = validateImage(file);
+  if (problem === "type") throw new Error("only png, jpeg or webp images are accepted");
+  if (problem === "size") throw new Error("image is larger than 4 MB");
+
+  const session = await currentSession();
+  if (!session) throw Object.assign(new Error("signed out"), { status: 401 });
+
+  const ext = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+  const name = `up_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+  await new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${BACKEND.url}/storage/v1/object/media/${name}`);
+    xhr.setRequestHeader("apikey", BACKEND.anonKey);
+    xhr.setRequestHeader("authorization", `Bearer ${session.access_token}`);
+    xhr.setRequestHeader("content-type", file.type);
+    xhr.setRequestHeader("x-upsert", "true");
+    if (onProgress) {
+      xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) onProgress(event.loaded / event.total);
+      };
+    }
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        if (onProgress) onProgress(1);
+        resolve();
+      } else {
+        let message = `upload failed (${xhr.status})`;
+        try { message = JSON.parse(xhr.responseText).message || message; } catch { /* plain text body */ }
+        reject(Object.assign(new Error(message), { status: xhr.status }));
+      }
+    };
+    xhr.onerror = () => reject(new Error("upload failed: the connection dropped"));
+    xhr.onabort = () => reject(new Error("upload cancelled"));
+    xhr.send(file);
+  });
+
+  return { path: `${BACKEND.url}/storage/v1/object/public/media/${name}`, name };
+}
+
+/** A stored image is either a site path (`assets/img/x.jpg`) or a Storage URL. */
+export const imageUrl = (value, { relative = false } = {}) => {
+  if (!value) return "";
+  if (/^https?:/i.test(value)) return value;
+  return relative ? `../${value}` : value;
+};
 
 /** The backup button: fetch the whole database and save it as a file. */
 export async function downloadBackup() {
