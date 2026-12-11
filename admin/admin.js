@@ -539,7 +539,7 @@ async function viewSettings() {
       textField(site, "nameAr", "arName"), textField(site, "nameEn", "enName"),
       textField(site, "taglineAr", "taglineAr"), textField(site, "taglineEn", "taglineEn"),
       textField(site, "descriptionAr", "descriptionAr", { wide: true, type: "textarea" }),
-      textField(site, "descriptionEn", "descriptionEn", { wide: true }),
+      textField(site, "descriptionEn", "descriptionEn", { wide: true, type: "textarea" }),
       textField(site, "addressAr", "addressAr"), textField(site, "addressEn", "addressEn"),
       textField(site, "copyrightAr", "copyrightAr"), textField(site, "copyrightEn", "copyrightEn"),
     ])),

@@ -2,11 +2,11 @@
    Components — featured dishes, offers, reviews and opening hours
    ========================================================================== */
 
-import { FEATURED } from "./data.js?v=r12110720";
-import { menu as allDishes, offers as allOffers, settings, canOrder, canReserve } from "./store.js?v=r12110720";
-import { addToCart } from "./cart.js?v=r12110720";
-import { getLang, t } from "./i18n.js?v=r12110720";
-import { isOpenNow } from "./hours.js?v=r12110720";
+import { FEATURED } from "./data.js?v=r12110725";
+import { menu as allDishes, offers as allOffers, settings, canOrder, canReserve } from "./store.js?v=r12110725";
+import { addToCart } from "./cart.js?v=r12110725";
+import { getLang, t } from "./i18n.js?v=r12110725";
+import { isOpenNow } from "./hours.js?v=r12110725";
 
 const lang = () => getLang();
 const pick = (item, ar, en) => (lang() === "ar" ? item[ar] : item[en]);
