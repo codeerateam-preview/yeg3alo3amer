@@ -13,9 +13,14 @@ for (const file of readdirSync(jsDir).filter((f) => f.endsWith(".js"))) {
   if (after !== before) writeFileSync(path, after);
 }
 
-const html = readFileSync("index.html", "utf8");
-const stamped = html
-  .replace(/(src="assets\/js\/[\w.-]+\.js)(\?v=[\w.-]+)?(")/g, `$1?v=${build}$3`)
-  .replace(/(href="assets\/css\/[\w.-]+\.css)(\?v=[\w.-]+)?(")/g, `$1?v=${build}$3`);
-writeFileSync("index.html", stamped);
+/* Both pages get the same build id: the dashboard has its own entry HTML and
+   its own stylesheet, and a stale stamp there is how a browser keeps serving
+   an old admin after a deploy. */
+for (const file of ["index.html", "admin/index.html"]) {
+  const html = readFileSync(file, "utf8");
+  const stamped = html
+    .replace(/(src="(?:assets\/js|js)\/[\w.-]+\.js)(\?v=[\w.-]+)?(")/g, `$1?v=${build}$3`)
+    .replace(/(href="(?:assets\/css|)\/?[\w.-]*\.css)(\?v=[\w.-]+)?(")/g, `$1?v=${build}$3`);
+  writeFileSync(file, stamped);
+}
 console.log(`stamped build ${build}`);
