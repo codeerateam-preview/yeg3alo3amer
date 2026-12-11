@@ -3,11 +3,11 @@
    when they run, and which one is featured on the site.
    ========================================================================== */
 
-import { h, icon, money, field, switchField, readForm, toast, busy, emptyState, debounce } from "../ui.js";
-import { t, getLang } from "../i18n.js";
-import * as api from "../api.js";
-import { imageField, collectLibrary } from "../upload.js";
-import { pageHead, dataTable, toolbar, confirmDelete, formModal } from "./shared.js";
+import { h, icon, money, field, switchField, readForm, toast, busy, emptyState, debounce } from "../ui.js?v=r12118300";
+import { t, getLang } from "../i18n.js?v=r12118300";
+import * as api from "../api.js?v=r12118300";
+import { imageField, collectLibrary } from "../upload.js?v=r12118300";
+import { pageHead, dataTable, toolbar, confirmDelete, formModal } from "./shared.js?v=r12118300";
 
 let query = "";
 

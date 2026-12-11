@@ -4,11 +4,11 @@
    fact, not a guess.
    ========================================================================== */
 
-import { h, icon, fmtDateTime, emptyState, toast, busy } from "../ui.js";
-import { t, getLang } from "../i18n.js";
-import * as api from "../api.js";
-import { pageHead, dataTable, toolbar, filterSelect } from "./shared.js";
-import { describeAudit, actionLabel, tableLabel, knownNames } from "../audit.js";
+import { h, icon, fmtDateTime, emptyState, toast, busy } from "../ui.js?v=r12118300";
+import { t, getLang } from "../i18n.js?v=r12118300";
+import * as api from "../api.js?v=r12118300";
+import { pageHead, dataTable, toolbar, filterSelect } from "./shared.js?v=r12118300";
+import { describeAudit, actionLabel, tableLabel, knownNames } from "../audit.js?v=r12118300";
 
 const ACTIONS = [
   "menu_items", "menu_categories", "offers", "reviews", "gallery", "orders", "reservations", "site_settings",

@@ -4,8 +4,8 @@
    phone, the searchable toolbar, and the delete confirmation flow.
    ========================================================================== */
 
-import { h, icon, clear, confirmAction, openLayer, toast, busy } from "../ui.js";
-import { t, getLang } from "../i18n.js";
+import { h, icon, clear, confirmAction, openLayer, toast, busy } from "../ui.js?v=r12118300";
+import { t, getLang } from "../i18n.js?v=r12118300";
 
 export function pageHead({ title, sub, actions = [] }) {
   return h("div", { class: "page-head" },

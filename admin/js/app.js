@@ -4,14 +4,14 @@
    built once so navigation never steals focus or re-flows the page.
    ========================================================================== */
 
-import { h, icon, clear, mount, toast, confirmAction, openLayer } from "./ui.js";
-import { t, getLang, setLang } from "./i18n.js";
-import * as api from "./api.js";
-import { renderOverview } from "./views/overview.js";
-import { renderMenu, renderCategories, renderOffers, renderGallery } from "./views/catalog.js";
-import { renderOrders, renderReservations, renderReviews } from "./views/intake.js";
-import { renderSettings, renderOrderingSettings } from "./views/settings.js";
-import { renderActivity } from "./views/activity.js";
+import { h, icon, clear, mount, toast, confirmAction, openLayer } from "./ui.js?v=r12118300";
+import { t, getLang, setLang } from "./i18n.js?v=r12118300";
+import * as api from "./api.js?v=r12118300";
+import { renderOverview } from "./views/overview.js?v=r12118300";
+import { renderMenu, renderCategories, renderOffers, renderGallery } from "./views/catalog.js?v=r12118300";
+import { renderOrders, renderReservations, renderReviews } from "./views/intake.js?v=r12118300";
+import { renderSettings, renderOrderingSettings } from "./views/settings.js?v=r12118300";
+import { renderActivity } from "./views/activity.js?v=r12118300";
 
 const ROUTES = [
   { id: "overview", group: "navMain", label: "overview", icon: "grid", render: renderOverview },

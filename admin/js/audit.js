@@ -7,7 +7,7 @@
    outlives the page so a dish deleted later can still be named.
    ========================================================================== */
 
-import { t, getLang } from "./i18n.js";
+import { t, getLang } from "./i18n.js?v=r12118300";
 
 const STORE = "y3a-admin-names";
 const LIMIT = 600;

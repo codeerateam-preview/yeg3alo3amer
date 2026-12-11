@@ -6,9 +6,9 @@
    validation, the progress and the preview.
    ========================================================================== */
 
-import { h, icon, clear, toast, openLayer } from "./ui.js";
-import { t } from "./i18n.js";
-import { uploadImage, validateImage, imageUrl, UPLOAD_LIMIT } from "./api.js";
+import { h, icon, clear, toast, openLayer } from "./ui.js?v=r12118300";
+import { t } from "./i18n.js?v=r12118300";
+import { uploadImage, validateImage, imageUrl, UPLOAD_LIMIT } from "./api.js?v=r12118300";
 
 const MB = 1024 * 1024;
 

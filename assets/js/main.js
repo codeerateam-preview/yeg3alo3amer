@@ -2,18 +2,18 @@
    Entry point — wires the modules together.
    ========================================================================== */
 
-import { CONTACT } from "./data.js?v=r12117400";
-import { initLang, onChange, t } from "./i18n.js?v=r12117400";
-import { initTheme, refreshThemeLabel } from "./theme.js?v=r12117400";
-import { renderMenu } from "./menu.js?v=r12117400";
-import { refreshHoursStatus, renderComponents } from "./components.js?v=r12117400";
-import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12117400";
-import { initReveal } from "./reveal.js?v=r12117400";
-import { initFloats } from "./floats.js?v=r12117400";
-import { initReviews, renderReviews } from "./reviews.js?v=r12117400";
-import { loadSite, canOrder, canReserve, contact } from "./store.js?v=r12117400";
-import { initCart, refreshCart } from "./cart.js?v=r12117400";
-import { renderBooking } from "./booking.js?v=r12117400";
+import { CONTACT } from "./data.js?v=r12118300";
+import { initLang, onChange, t } from "./i18n.js?v=r12118300";
+import { initTheme, refreshThemeLabel } from "./theme.js?v=r12118300";
+import { renderMenu } from "./menu.js?v=r12118300";
+import { refreshHoursStatus, renderComponents } from "./components.js?v=r12118300";
+import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12118300";
+import { initReveal } from "./reveal.js?v=r12118300";
+import { initFloats } from "./floats.js?v=r12118300";
+import { initReviews, renderReviews } from "./reviews.js?v=r12118300";
+import { loadSite, canOrder, canReserve, contact } from "./store.js?v=r12118300";
+import { initCart, refreshCart } from "./cart.js?v=r12118300";
+import { renderBooking } from "./booking.js?v=r12118300";
 
 /* Every contact link comes from the store: the dashboard settings when a
    backend answers, the bundled record when it does not. One source. */
