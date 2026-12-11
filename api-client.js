@@ -16,8 +16,8 @@
    ========================================================================== */
 
 export const BACKEND = {
-  url: "",      // e.g. "https://abcdefghijklm.supabase.co"
-  anonKey: "",  // e.g. "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...."
+  url: "https://etzwszigqrizmlqrskaf.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV0endzemlncXJpem1scXJza2FmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDIyNDcsImV4cCI6MjExMjUxODI0N30.Arv4NyiAeFthwWceUloveFju2nrgwcwd0yfIyyirRms",
 };
 
 const SESSION_KEY = "y3a-admin-session";
