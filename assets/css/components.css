@@ -474,6 +474,13 @@
 .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 .brand { min-height: 44px; }
 
-/* The floating controls keep their fixed positions; the wrapper only gives
-   them a landmark so they are not content outside every region. */
-.float-layer { display: contents; }
+/* The floating controls keep their fixed positions; the wrapper gives them a
+   landmark so they are not content sitting outside every region. */
+.float-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.float-layer > * { pointer-events: auto; }

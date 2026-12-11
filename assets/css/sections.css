@@ -296,7 +296,7 @@ html[lang="ar"] .hero__title { line-height: 1.38; }
   padding: 0.25rem 0.7rem;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 
