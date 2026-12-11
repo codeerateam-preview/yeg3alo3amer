@@ -12,9 +12,9 @@
    ?reviews=slow (slow response, shows the loading state for longer).
    ========================================================================== */
 
-import { REVIEWS } from "./data.js?v=r12110600";
-import { getLang, t } from "./i18n.js?v=r12110600";
-import { initReveal } from "./reveal.js?v=r12110600";
+import { reviews as storedReviews } from "./store.js?v=r12110710";
+import { getLang, t } from "./i18n.js?v=r12110710";
+import { initReveal } from "./reveal.js?v=r12110710";
 
 const PAGE_SIZE = 4;
 const CLAMP_LIMIT = 150;
@@ -54,7 +54,7 @@ export function fetchReviews() {
         resolve([]);
         return;
       }
-      resolve(REVIEWS.slice());
+      resolve(storedReviews().slice());
     }, delay);
   });
 }

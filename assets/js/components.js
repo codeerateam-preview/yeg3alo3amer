@@ -2,16 +2,18 @@
    Components — featured dishes, offers, reviews and opening hours
    ========================================================================== */
 
-import { DISHES, FEATURED, HOURS, OFFERS } from "./data.js?v=r12110600";
-import { getLang, t } from "./i18n.js?v=r12110600";
-import { isOpenNow } from "./hours.js?v=r12110600";
+import { FEATURED } from "./data.js?v=r12110710";
+import { menu as allDishes, offers as allOffers, settings, canOrder, canReserve } from "./store.js?v=r12110710";
+import { addToCart } from "./cart.js?v=r12110710";
+import { getLang, t } from "./i18n.js?v=r12110710";
+import { isOpenNow } from "./hours.js?v=r12110710";
 
 const lang = () => getLang();
 const pick = (item, ar, en) => (lang() === "ar" ? item[ar] : item[en]);
 const price = (value) => (lang() === "ar" ? `${value} ج.م` : `EGP ${value}`);
 
 function dishById(id) {
-  return DISHES.find((dish) => dish.id === id);
+  return allDishes().find((dish) => dish.id === id);
 }
 
 function renderFeatured() {
@@ -51,7 +53,7 @@ function renderOffers() {
   if (!grid) return;
   grid.innerHTML = "";
 
-  OFFERS.forEach((offer, index) => {
+  allOffers().forEach((offer, index) => {
     const article = document.createElement("article");
     article.className = `offer${offer.featured ? " offer--featured" : ""}`;
     article.dataset.reveal = "";
@@ -61,7 +63,6 @@ function renderOffers() {
       .map((item) => `<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>${item}</span></li>`)
       .join("");
     const name = pick(offer, "ar", "en");
-    const orderText = t("offer.message").replace("{offer}", name).replace("{price}", `${offer.price}`);
     article.innerHTML = `
       <div class="offer__media">
         <img src="${offer.image}" alt="${pick(offer, "imageAltAr", "imageAltEn")}" width="880" height="550" loading="lazy" decoding="async">
@@ -76,9 +77,13 @@ function renderOffers() {
         <ul class="offer__list">${items}</ul>
         <div class="offer__foot">
           <p class="offer__price"><span class="offer__amount">${offer.price}</span><span class="offer__currency">${t("offer.currency")}</span></p>
-          <a class="btn btn--sm" href="#" data-wa-link data-wa-offer="${escapeAttribute(orderText)}">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>${t("offer.order")}</span>
-          </a>
+          ${canOrder()
+            ? `<button type="button" class="btn btn--sm" data-add-offer="${offer.id}" data-name="${escapeAttribute(name)}" data-price="${offer.price}">
+                 <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>${t("offer.add")}</span>
+               </button>`
+            : canReserve()
+              ? `<a class="btn btn--sm" href="#booking" data-goto-booking>${t("dish.reserve")}</a>`
+              : ""}
         </div>
       </div>
     `;
@@ -93,7 +98,8 @@ function renderHours() {
   if (!list) return;
 
   list.innerHTML = "";
-  [HOURS.weekdays, HOURS.friday].forEach((row) => {
+  const hours = settings().hours || {};
+  [hours.weekdays, hours.friday].filter(Boolean).forEach((row) => {
     const wrapper = document.createElement("div");
     wrapper.className = "hours-row";
     const open = lang() === "ar" ? row.openLabelAr : row.openLabelEn;
@@ -129,4 +135,22 @@ export function renderComponents() {
   renderFeatured();
   renderOffers();
   renderHours();
+  bindOfferActions();
+}
+
+function bindOfferActions() {
+  const grid = document.getElementById("offersGrid");
+  if (!grid || grid.dataset.bound) return;
+  grid.dataset.bound = "1";
+  grid.addEventListener("click", (event) => {
+    const add = event.target.closest("[data-add-offer]");
+    if (add) {
+      addToCart({ id: add.dataset.addOffer, name: add.dataset.name, price: Number(add.dataset.price), kind: "offer" });
+      return;
+    }
+    if (event.target.closest("[data-goto-booking]")) {
+      event.preventDefault();
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 }

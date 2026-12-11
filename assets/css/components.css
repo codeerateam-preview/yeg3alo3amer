@@ -484,3 +484,125 @@
 }
 
 .float-layer > * { pointer-events: auto; }
+
+
+/* ==========================================================================
+   Ordering: cart button, cart drawer, dish/offer actions, booking form
+   ========================================================================== */
+
+.cart-btn { position: relative; }
+.cart-btn__count {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--wine-700);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.dish-row__action {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-block-start: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  min-height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+}
+.dish-row__action:hover { border-color: var(--accent); background: var(--bg-soft); }
+
+.cart { position: fixed; inset: 0; z-index: 90; }
+.cart[hidden] { display: none; }
+.cart__scrim { position: absolute; inset: 0; background: rgba(20, 16, 12, 0.55); }
+.cart__panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  background: var(--bg-elevated);
+  border-inline-start: 1px solid var(--border);
+  box-shadow: -20px 0 40px rgba(0, 0, 0, 0.2);
+}
+.cart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-block-end: 1px solid var(--border);
+}
+.cart__head h2 { font-size: var(--step-1); margin: 0; }
+.cart__list { flex: 1; overflow-y: auto; margin: 0; padding: 1rem 1.25rem; list-style: none; display: grid; gap: 0.9rem; }
+.cart__empty { margin: 0; padding: 2rem 1.25rem; color: var(--text-muted); }
+.cart__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 0.75rem;
+  padding-block-end: 0.9rem;
+  border-block-end: 1px solid var(--border);
+}
+.cart__name { font-weight: 600; display: flex; flex-direction: column; gap: 0.15rem; }
+.cart__unit { font-weight: 400; font-size: var(--step--1); color: var(--text-muted); }
+.cart__qty { display: flex; align-items: center; gap: 0.35rem; }
+.cart__step {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.cart__qty input { width: 46px; min-height: 32px; text-align: center; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: inherit; font: inherit; }
+.cart__line { font-variant-numeric: tabular-nums; font-weight: 600; }
+.cart__remove { justify-self: end; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; }
+.cart__foot { padding: 1rem 1.25rem 1.25rem; border-block-start: 1px solid var(--border); display: grid; gap: 0.6rem; }
+.cart__total { display: flex; justify-content: space-between; margin: 0; font-size: var(--step-1); }
+.cart__note { margin: 0; font-size: var(--step--1); color: var(--text-muted); line-height: 1.6; }
+.cart__send, .cart__clear { width: 100%; justify-content: center; }
+
+.booking-card {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+}
+.booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; }
+.field { display: grid; gap: 0.35rem; font-size: var(--step--1); font-weight: 600; }
+.field--wide { grid-column: 1 / -1; }
+.field input, .field textarea {
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.booking-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-block-start: 1rem; }
+.booking-note { margin: 0; font-size: var(--step--1); color: var(--text-muted); max-width: 46ch; line-height: 1.6; }
+.booking-error { margin: 0.75rem 0 0; color: var(--wine-700); font-weight: 600; }
+.booking-result { margin: 0.75rem 0 0; padding: 0.75rem 1rem; border-radius: 10px; background: var(--bg-soft); font-size: var(--step--1); line-height: 1.6; }
+html[data-theme="dark"] .booking-error { color: #f0a58c; }
+@media (max-width: 520px) {
+  .cart__panel { width: 100%; }
+}

@@ -2,8 +2,12 @@
    Menu — category tabs and dish rows rendered from data.js
    ========================================================================== */
 
-import { CATEGORIES, DISHES } from "./data.js?v=r12110600";
-import { getLang, t } from "./i18n.js?v=r12110600";
+import { getLang, t } from "./i18n.js?v=r12110710";
+import { categories as allCategories, menu as allDishes, canOrder, canReserve } from "./store.js?v=r12110710";
+import { addToCart } from "./cart.js?v=r12110710";
+
+const CATEGORIES = () => allCategories();
+const DISHES = () => allDishes();
 
 const state = { filter: "all" };
 
@@ -15,10 +19,17 @@ function dishRow(dish) {
   const lang = getLang();
   const row = document.createElement("div");
   row.className = "dish-row";
+  const name = lang === "ar" ? dish.ar : dish.en;
+  const action = canOrder()
+    ? `<button type="button" class="dish-row__action" data-add-dish="${dish.id}" data-name="${name.replace(/"/g, "&quot;")}" data-price="${dish.price}">${t("dish.add")}</button>`
+    : canReserve()
+      ? `<a class="dish-row__action" href="#booking" data-goto-booking>${t("dish.reserve")}</a>`
+      : "";
   row.innerHTML = `
-    <div class="dish-row__name">${lang === "ar" ? dish.ar : dish.en}</div>
+    <div class="dish-row__name">${name}</div>
     <div class="dish-row__price">${formatPrice(dish.price)}</div>
     <p class="dish-row__desc">${lang === "ar" ? dish.descAr : dish.descEn}</p>
+    ${action}
   `;
   return row;
 }
@@ -28,7 +39,7 @@ function renderTabs() {
   if (!tabs) return;
   tabs.innerHTML = "";
 
-  const entries = [{ id: "all", label: t("menu.all") }, ...CATEGORIES.map((category) => ({
+  const entries = [{ id: "all", label: t("menu.all") }, ...CATEGORIES().map((category) => ({
     id: category.id,
     label: getLang() === "ar" ? category.ar : category.en,
   }))];
@@ -53,10 +64,10 @@ function renderPanels() {
   if (!panels) return;
   panels.innerHTML = "";
 
-  const visible = state.filter === "all" ? CATEGORIES : CATEGORIES.filter((category) => category.id === state.filter);
+  const visible = state.filter === "all" ? CATEGORIES() : CATEGORIES().filter((category) => category.id === state.filter);
 
   visible.forEach((category) => {
-    const dishes = DISHES.filter((dish) => dish.category === category.id);
+    const dishes = DISHES().filter((dish) => dish.category === category.id);
     if (!dishes.length) return;
 
     const panel = document.createElement("section");
@@ -89,8 +100,8 @@ function renderCount() {
   const count = document.getElementById("menuCount");
   if (!count) return;
   const shown = state.filter === "all"
-    ? DISHES.length
-    : DISHES.filter((dish) => dish.category === state.filter).length;
+    ? DISHES().length
+    : DISHES().filter((dish) => dish.category === state.filter).length;
   count.textContent = dishCountLabel(shown).replace("%n", shown);
 }
 
@@ -104,10 +115,30 @@ function dishCountLabel(n) {
 }
 
 export function renderMenu() {
-  if (state.filter !== "all" && !CATEGORIES.some((category) => category.id === state.filter)) {
+  if (state.filter !== "all" && !CATEGORIES().some((category) => category.id === state.filter)) {
     state.filter = "all";
   }
   renderTabs();
   renderPanels();
   renderCount();
+  bindActions();
+}
+
+/* One delegated listener: the menu is re-rendered on every language change. */
+function bindActions() {
+  const panels = document.getElementById("menuPanels");
+  if (!panels || panels.dataset.bound) return;
+  panels.dataset.bound = "1";
+  panels.addEventListener("click", (event) => {
+    const add = event.target.closest("[data-add-dish]");
+    if (add) {
+      addToCart({ id: add.dataset.addDish, name: add.dataset.name, price: Number(add.dataset.price), kind: "item" });
+      return;
+    }
+    const jump = event.target.closest("[data-goto-booking]");
+    if (jump) {
+      event.preventDefault();
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 }

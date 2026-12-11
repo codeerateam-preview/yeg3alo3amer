@@ -2,31 +2,36 @@
    Entry point — wires the modules together.
    ========================================================================== */
 
-import { CONTACT } from "./data.js?v=r12110600";
-import { initLang, onChange, t } from "./i18n.js?v=r12110600";
-import { initTheme, refreshThemeLabel } from "./theme.js?v=r12110600";
-import { renderMenu } from "./menu.js?v=r12110600";
-import { refreshHoursStatus, renderComponents } from "./components.js?v=r12110600";
-import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12110600";
-import { initReveal } from "./reveal.js?v=r12110600";
-import { initFloats } from "./floats.js?v=r12110600";
-import { initReviews, renderReviews } from "./reviews.js?v=r12110600";
+import { CONTACT } from "./data.js?v=r12110710";
+import { initLang, onChange, t } from "./i18n.js?v=r12110710";
+import { initTheme, refreshThemeLabel } from "./theme.js?v=r12110710";
+import { renderMenu } from "./menu.js?v=r12110710";
+import { refreshHoursStatus, renderComponents } from "./components.js?v=r12110710";
+import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12110710";
+import { initReveal } from "./reveal.js?v=r12110710";
+import { initFloats } from "./floats.js?v=r12110710";
+import { initReviews, renderReviews } from "./reviews.js?v=r12110710";
+import { loadSite, canOrder, canReserve, contact } from "./store.js?v=r12110710";
+import { initCart, refreshCart } from "./cart.js?v=r12110710";
+import { renderBooking } from "./booking.js?v=r12110710";
 
-/* Every contact link is built from CONTACT, so the number lives in one place. */
+/* Every contact link comes from the store: the dashboard settings when a
+   backend answers, the bundled record when it does not. One source. */
 function applyContactLinks() {
-  const whatsapp = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(t("wa.message"))}`;
-  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.mapsQuery)}`;
+  const C = { ...CONTACT, ...(contact() || {}) };
+  const whatsapp = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t("wa.message"))}`;
+  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.mapsQuery)}`;
 
   document.querySelectorAll("[data-wa-link]").forEach((link) => {
     const offer = link.dataset.waOffer;
-    link.setAttribute("href", offer ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(offer)}` : whatsapp);
+    link.setAttribute("href", offer ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(offer)}` : whatsapp);
   });
-  document.querySelectorAll('[data-contact="tel"]').forEach((link) => link.setAttribute("href", `tel:${CONTACT.phone}`));
-  document.querySelectorAll('[data-contact="mail"]').forEach((link) => link.setAttribute("href", `mailto:${CONTACT.email}`));
+  document.querySelectorAll('[data-contact="tel"]').forEach((link) => link.setAttribute("href", `tel:${C.phone}`));
+  document.querySelectorAll('[data-contact="mail"]').forEach((link) => link.setAttribute("href", `mailto:${C.email}`));
   document.querySelectorAll('[data-contact="map"]').forEach((link) => link.setAttribute("href", maps));
 
   /* The visible number and email are painted from the same record. */
-  const text = { phone: CONTACT.phoneDisplay, email: CONTACT.email };
+  const text = { phone: C.phoneDisplay, email: C.email };
   document.querySelectorAll("[data-contact-text]").forEach((el) => {
     const value = text[el.dataset.contactText];
     if (value) el.textContent = value;
@@ -39,25 +44,39 @@ function syncStructuredData() {
   if (!node) return;
   try {
     const data = JSON.parse(node.textContent);
-    data.telephone = CONTACT.phone;
-    data.email = CONTACT.email;
+    const C = { ...CONTACT, ...(contact() || {}) };
+    data.telephone = C.phone;
+    data.email = C.email;
     node.textContent = JSON.stringify(data, null, 2);
   } catch {
     /* A malformed block is left exactly as published rather than replaced. */
   }
 }
 
+/* The operating mode set in the dashboard drives every section at once. */
+function applyMode() {
+  const reserve = canReserve();
+  document.querySelectorAll("[data-nav-booking]").forEach((el) => { el.hidden = !reserve; });
+  document.querySelectorAll("[data-order-only]").forEach((el) => { el.hidden = !canOrder(); });
+  const section = document.getElementById("booking");
+  if (section) section.hidden = !reserve;
+}
+
 function renderContent() {
   renderMenu();
   renderComponents();
   renderReviews();
+  renderBooking();
+  refreshCart();
+  applyMode();
   applyContactLinks();
   refreshThemeLabel();
   refreshNavLabel();
   initReveal();
 }
 
-function boot() {
+async function boot() {
+  await loadSite();
   initTheme();
   initLang();
   initHeader();
@@ -65,6 +84,7 @@ function boot() {
   initActiveSection();
   initBackToTop();
   initReviews();
+  initCart();
   renderContent();
   initFloats();
   syncStructuredData();
