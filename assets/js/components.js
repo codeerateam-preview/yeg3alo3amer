@@ -2,9 +2,9 @@
    Components — featured dishes, offers, reviews and opening hours
    ========================================================================== */
 
-import { DISHES, FEATURED, HOURS, OFFERS, REVIEWS } from "./data.js?v=r12111300";
-import { getLang, t } from "./i18n.js?v=r12111300";
-import { isOpenNow } from "./hours.js?v=r12111300";
+import { DISHES, FEATURED, HOURS, OFFERS } from "./data.js?v=r12110250";
+import { getLang, t } from "./i18n.js?v=r12110250";
+import { isOpenNow } from "./hours.js?v=r12110250";
 
 const lang = () => getLang();
 const pick = (item, ar, en) => (lang() === "ar" ? item[ar] : item[en]);
@@ -86,36 +86,6 @@ function renderOffers() {
   });
 }
 
-function stars(count) {
-  return Array.from({ length: 5 }, (_, index) => {
-    const filled = index < count;
-    return `<svg class="icon" aria-hidden="true" style="opacity:${filled ? 1 : 0.28}"><use href="#i-star"></use></svg>`;
-  }).join("");
-}
-
-function renderReviews() {
-  const grid = document.getElementById("reviewsGrid");
-  if (!grid) return;
-  grid.innerHTML = "";
-
-  REVIEWS.forEach((review, index) => {
-    const article = document.createElement("article");
-    article.className = "review";
-    article.dataset.reveal = "";
-    article.style.setProperty("--reveal-delay", `${index * 70}ms`);
-    const name = pick(review, "nameAr", "nameEn");
-    article.innerHTML = `
-      <div class="review__stars" role="img" aria-label="${review.stars} ${t("reviews.stars")}">${stars(review.stars)}</div>
-      <p class="review__text">${pick(review, "ar", "en")}</p>
-      <div class="review__author">
-        <span class="review__avatar" aria-hidden="true">${name.trim().charAt(0)}</span>
-        <span>${name}</span>
-      </div>
-    `;
-    grid.appendChild(article);
-  });
-}
-
 /* ---------- Opening hours ---------- */
 
 function renderHours() {
@@ -158,6 +128,5 @@ export function refreshHoursStatus(now = new Date()) {
 export function renderComponents() {
   renderFeatured();
   renderOffers();
-  renderReviews();
   renderHours();
 }

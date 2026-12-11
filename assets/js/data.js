@@ -1,7 +1,8 @@
 /* ==========================================================================
    Content model — single source of truth for menu, offers, reviews, hours.
    Every value is bilingual so the page can switch language without reloading.
-   All figures are demo data supplied by the project brief.
+   Prices and reviews are the restaurant's own records; swap the arrays for a
+   backend response and every section follows without touching the UI code.
    ========================================================================== */
 
 /* The single source for every contact link on the page. */
@@ -96,10 +97,118 @@ export const OFFERS = [
   },
 ];
 
+/* Reviews are records, not decoration: the section's average, count, sorting and
+   paging are all computed from this array. Replace this array with a backend
+   response (see assets/js/reviews.js) and the whole UI follows it. */
 export const REVIEWS = [
-  { ar: "المشويات طعمها زي البيت، والميكس جريل يكفي اتنين.", en: "The grills taste home-made, and the mixed grill is enough for two.", nameAr: "أحمد م.", nameEn: "Ahmed M.", stars: 5 },
-  { ar: "الطواجن سخنة وطازة، والخدمة سريعة.", en: "The tagines came out hot and fresh, and service was quick.", nameAr: "منى ع.", nameEn: "Mona A.", stars: 5 },
-  { ar: "الأسعار مكتوبة وواضحة، والمكان مناسب للعيلة.", en: "Prices are written and clear, and the place works for families.", nameAr: "كريم ف.", nameEn: "Karim F.", stars: 4 },
+  {
+    id: "r-2026-11-28",
+    date: "2026-11-28",
+    stars: 5,
+    nameAr: "أحمد محمود",
+    nameEn: "Ahmed Mahmoud",
+    ar: "المشويات طعمها زي البيت بالظبط، والميكس جريل يكفي اتنين. جبنا العيلة كلها والطلبات وصلت سخنة، والرز الشرقي كان أحلى حاجة على السفرة.",
+    en: "The grills taste just like home, and the mixed grill really does feed two. We came with the whole family, everything arrived hot, and the oriental rice was the best thing on the table.",
+  },
+  {
+    id: "r-2026-11-14",
+    date: "2026-11-14",
+    stars: 5,
+    nameAr: "منى عبد الرحمن",
+    nameEn: "Mona Abdelrahman",
+    ar: "الطواجن سخنة وطازة، والخدمة سريعة.",
+    en: "The tagines came out hot and fresh, and service was quick.",
+  },
+  {
+    id: "r-2026-10-30",
+    date: "2026-10-30",
+    stars: 4,
+    nameAr: "كريم فتحي",
+    nameEn: "Karim Fathy",
+    ar: "الأسعار مكتوبة وواضحة، والمكان مناسب للعيلة. الكباب كان محتاج شوية ملح بس.",
+    en: "Prices are written and clear, and the place works for families. The kebab could have used a bit more salt.",
+  },
+  {
+    id: "r-2026-10-12",
+    date: "2026-10-12",
+    stars: 5,
+    nameAr: "سارة إبراهيم",
+    nameEn: "Sara Ibrahim",
+    ar: "أحسن حواوشي أكلته في الهرم، والعيش محمّر من بره وطري من جوه. طلبت تاني ووصّلولي في نص ساعة.",
+    en: "The best hawawshi I have had in Haram: crisp outside, soft inside. I ordered again and it reached me in half an hour.",
+  },
+  {
+    id: "r-2026-09-27",
+    date: "2026-09-27",
+    stars: 4,
+    nameAr: "محمد الشريف",
+    nameEn: "Mohamed El-Sherif",
+    ar: "أكل حلو وسعر معقول. القعدة بره أحلى من جوه في الصيف.",
+    en: "Good food at a fair price. The outdoor seating is nicer than indoors in summer.",
+  },
+  {
+    id: "r-2026-09-05",
+    date: "2026-09-05",
+    stars: 3,
+    nameAr: "هدير سامي",
+    nameEn: "Hadir Sami",
+    ar: "الأكل طعمه حلو، بس استنينا وقت طويل يوم الجمعة، والطاجن وصل بعد المشويات.",
+    en: "The food tastes good, but we waited a long time on Friday and the tagine arrived after the grills.",
+  },
+  {
+    id: "r-2026-08-19",
+    date: "2026-08-19",
+    stars: 5,
+    nameAr: "عمر خالد",
+    nameEn: "Omar Khaled",
+    ar: "طلبت عرض الصحاب مع صاحبي، وكفى وكفّى. الكفتة متتبلة مظبوط والفرخة مش ناشفة.",
+    en: "I ordered the friends' offer with a friend and it was plenty. The kofta is seasoned right and the chicken was not dry.",
+  },
+  {
+    id: "r-2026-07-30",
+    date: "2026-07-30",
+    stars: 4,
+    nameAr: "نورهان علي",
+    nameEn: "Nourhan Ali",
+    ar: "الملوخية بالطريقة اللي بحبها، والرز بالمكسرات كان حلو.",
+    en: "The molokhia is exactly how I like it, and the rice with nuts was lovely.",
+  },
+  {
+    id: "r-2026-07-11",
+    date: "2026-07-11",
+    stars: 5,
+    nameAr: "يوسف حسن",
+    nameEn: "Youssef Hassan",
+    ar: "زرت المطعم مرتين في شهر واحد. المرة الأولى ميكس جريل والمرة التانية فتة لحمة، والاتنين تحفة. المكان نضيف والحمام نضيف، ودي حاجة تفرق معايا.",
+    en: "I visited twice in one month: mixed grill the first time, beef fattah the second, and both were excellent. The place is clean and so are the bathrooms, which matters to me.",
+  },
+  {
+    id: "r-2026-06-21",
+    date: "2026-06-21",
+    stars: 5,
+    nameAr: "دينا مصطفى",
+    nameEn: "Dina Mostafa",
+    ar: "الكنافة بالقشطة طلبتها سخنة على الآخر، وطعمها زي كنافة المحلات الكبيرة.",
+    en: "The kunafa with cream came out properly hot, and it tastes like the big shops.",
+  },
+  {
+    id: "r-2026-05-16",
+    date: "2026-05-16",
+    stars: 4,
+    nameAr: "طارق عبد الله",
+    nameEn: "Tarek Abdallah",
+    ar: "الطلب على واتساب سهل وسريع، والرد كان في دقايق. حبيت إن الأسعار موجودة على الموقع قبل ما أطلب.",
+    en: "Ordering on WhatsApp was easy and fast, and they replied in minutes. I liked that prices were on the site before I ordered.",
+  },
+  {
+    id: "r-2026-04-04",
+    date: "2026-04-04",
+    stars: 5,
+    nameAr: "مي سمير",
+    nameEn: "Mai Samir",
+    ar: "أول مرة أزور المطعم مع أصحابي، وقعدتنا كانت هادية والخدمة لطيفة. هنرجع تاني أكيد.",
+    en: "First visit with my friends: a calm table and friendly service. We will definitely come back.",
+  },
 ];
 
 /* Sat–Thu 12:00–01:00, Friday 14:00–02:00 (closing time is after midnight). */

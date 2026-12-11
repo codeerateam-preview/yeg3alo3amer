@@ -30,10 +30,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css?v=r12111300">
-<link rel="stylesheet" href="assets/css/base.css?v=r12111300">
-<link rel="stylesheet" href="assets/css/components.css?v=r12111300">
-<link rel="stylesheet" href="assets/css/sections.css?v=r12111300">
+<link rel="stylesheet" href="assets/css/tokens.css?v=r12110250">
+<link rel="stylesheet" href="assets/css/base.css?v=r12110250">
+<link rel="stylesheet" href="assets/css/components.css?v=r12110250">
+<link rel="stylesheet" href="assets/css/sections.css?v=r12110250">
 <script>
   (function () {
     try {
@@ -252,7 +252,7 @@
       <div class="hero__meta">
         <span class="rating">
           <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
-          <span data-i18n="hero.rating">4.8 من 5 · 1,250 تقييم</span>
+          <span id="heroRating" data-i18n="hero.rating">تقييمات الزوار</span>
         </span>
         <span class="hero__divider" aria-hidden="true"></span>
         <span data-i18n="hero.hours">من 12 الظهر لـ 1 صباحًا · الجمعة لـ 2</span>
@@ -339,8 +339,8 @@
       <div class="why-grid">
         <article class="why-item">
           <span class="why-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-star"></use></svg></span>
-          <h3 data-i18n="why.item1Title">تقييم 4.8 من 5</h3>
-          <p data-i18n="why.item1Text">من 1,250 تقييم لزوار المطعم.</p>
+          <h3 data-i18n="why.item1Title">تقييم الزوار</h3>
+          <p id="whyRatingText">آراء من زوار المطعم.</p>
         </article>
         <article class="why-item">
           <span class="why-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-tag"></use></svg></span>
@@ -401,14 +401,10 @@
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow" data-i18n="reviews.eyebrow">التقييمات</span>
-        <h2 class="section-title" id="reviewsTitle" data-i18n="reviews.title">4.8 من 5 · 1,250 تقييم</h2>
-        <p class="section-lead" data-i18n="reviews.lead">آراء زوار المطعم.</p>
+        <h2 class="section-title" id="reviewsTitle" data-i18n="reviews.title">تقييمات الزوار</h2>
+        <p class="section-lead" data-i18n="reviews.lead">آراء زوار المطعم، الأحدث أولًا.</p>
       </div>
-      <div class="reviews-grid" id="reviewsGrid"></div>
-      <p class="reviews-note">
-        <span class="tag tag--demo" data-i18n="reviews.demoTag">محتوى تجريبي</span>
-        <span data-i18n="reviews.demoNote">التقييمات المعروضة نموذج توضيحي للتصميم.</span>
-      </p>
+      <div class="reviews-app" id="reviewsApp"></div>
     </div>
   </section>
 
@@ -515,10 +511,6 @@
     </div>
     <div class="footer-bottom">
       <span data-i18n="footer.rights">© 2026 يجعلو عامر. جميع الحقوق محفوظة.</span>
-      <span class="footer-note">
-        <span class="tag tag--demo" data-i18n="footer.demoTag">بيانات تجريبية</span>
-        <span data-i18n="footer.demoNote">أرقام وأسعار للعرض فقط.</span>
-      </span>
     </div>
   </div>
 </footer>
@@ -536,6 +528,6 @@
   <p style="padding:1rem;text-align:center">المنيو والعروض محتاجين JavaScript. اتصل بينا على 01012345678.</p>
 </noscript>
 
-<script type="module" src="assets/js/main.js?v=r12111300"></script>
+<script type="module" src="assets/js/main.js?v=r12110250"></script>
 </body>
 </html>

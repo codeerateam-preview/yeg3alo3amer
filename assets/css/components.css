@@ -288,18 +288,6 @@
   color: var(--text-muted);
 }
 
-.tag--demo {
-  background: var(--wine-100);
-  border-color: rgba(108, 57, 42, 0.25);
-  color: var(--wine);
-}
-
-:root[data-theme="dark"] .tag--demo {
-  background: rgba(179, 119, 106, 0.16);
-  border-color: rgba(179, 119, 106, 0.4);
-  color: #dcaa9e;
-}
-
 /* ---------- Menu category tabs ---------- */
 .menu-tabs {
   display: flex;
