@@ -120,3 +120,36 @@ and `python3 supabase/tests/run_tests.py <postgres-dsn>` (28).
   presented as confirmed by the restaurant.
 - Reviews in the seed data are the same invented names that were already on the
   site. They are not real customer reviews and must not be presented as such.
+
+## Update: the backend is now Supabase (commit 335f4ca and later)
+
+The Node + SQLite server is gone on purpose. `api-client.js` at the repo root
+now holds the backend URL and the public key and answers the same `/api/...`
+paths the site and the dashboard already call. `api-contract.md` documents
+every endpoint, and `DEPLOY.md` holds the seven setup steps and the honest cost.
+
+Frontend wiring done on top of that client:
+
+- `admin/admin.js` imports `api` and `downloadBackup` from `../api-client.js`;
+  the backup control is a button that saves `y3a-backup-YYYY-MM-DD.json`.
+- `assets/js/store.js` calls `loadSiteSnapshot()` and still falls back to the
+  bundled content when the backend is unreachable or not configured.
+- `assets/js/cart.js` calls `submitOrder(...)`; `assets/js/booking.js` calls
+  `submitReservation(...)`.
+- `assets/js/config.js` is now an empty placeholder: the URL lives in
+  `api-client.js` only.
+- Dashboard thumbnails render an absolute Storage URL as-is and a site path as
+  `../<path>`.
+
+Still to do:
+
+- Fill `BACKEND.url` and `BACKEND.anonKey` in `api-client.js` after the
+  Supabase project exists (DEPLOY.md), then set `ALLOWED_ORIGINS`-equivalent
+  redirect URLs for the Pages origin.
+- The image field in the dashboard editors is still a path text box. The upload
+  endpoint (`POST /api/admin/upload` with `{ dataUrl }`) exists in the client
+  but no file picker is wired to it yet.
+- The committed `server/data/y3a.db` was removed in 335f4ca, but it is still in
+  the history of the public repo. Its contents were test rows and a hash for a
+  test password. If that matters to you, the history needs a rewrite; the
+  Supabase keys are new and unaffected.

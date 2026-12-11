@@ -4,9 +4,9 @@
    Nothing on this page ever says a table is booked before the restaurant says so.
    ========================================================================== */
 
-import { t, getLang } from "./i18n.js?v=r12110725";
-import { contact, settings, canReserve } from "./store.js?v=r12110725";
-import { API_BASE } from "./config.js?v=r12110725";
+import { t, getLang } from "./i18n.js?v=r12110735";
+import { contact, settings, canReserve } from "./store.js?v=r12110735";
+import { submitReservation } from "../../api-client.js";
 
 let lastResult = null;
 
@@ -92,12 +92,8 @@ export function renderBooking() {
     /* Record it if a backend is there; the WhatsApp message carries it either way. */
     let recorded = false;
     try {
-      const res = await fetch(`${API_BASE}/api/public/reservations`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      recorded = res.ok;
+      await submitReservation(data);
+      recorded = true;
     } catch {
       recorded = false;
     }

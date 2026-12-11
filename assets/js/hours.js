@@ -5,7 +5,7 @@
    closing time that is not after the opening time is pushed into the next day.
    ========================================================================== */
 
-import { HOURS } from "./data.js?v=r12110725";
+import { HOURS } from "./data.js?v=r12110735";
 
 const CAIRO_TIME_ZONE = "Africa/Cairo";
 

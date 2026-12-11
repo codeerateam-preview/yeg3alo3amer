@@ -5,9 +5,9 @@
    so, and nothing here claims the restaurant accepted anything.
    ========================================================================== */
 
-import { t, getLang } from "./i18n.js?v=r12110725";
-import { contact, settings, canOrder } from "./store.js?v=r12110725";
-import { API_BASE } from "./config.js?v=r12110725";
+import { t, getLang } from "./i18n.js?v=r12110735";
+import { contact, settings, canOrder } from "./store.js?v=r12110735";
+import { submitOrder } from "../../api-client.js";
 
 const STORAGE_KEY = "y3a-cart";
 const state = { items: [], open: false };
@@ -159,11 +159,7 @@ export function closeCart() {
 async function recordOrder() {
   if (!state.items.length) return;
   try {
-    await fetch(`${API_BASE}/api/public/orders`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ mode: "order", items: state.items.map((i) => ({ ...i })) }),
-    });
+    await submitOrder({ mode: "order", items: state.items.map((i) => ({ ...i })) });
   } catch {
     /* the WhatsApp message is the order of record when no backend answers */
   }

@@ -3,10 +3,10 @@
    Loaded from the backend when it answers, otherwise from the bundled content.
    ========================================================================== */
 
-import { API_BASE } from "./config.js?v=r12110725";
+import { loadSiteSnapshot } from "../../api-client.js";
 import {
   CATEGORIES, CONTACT, DISHES, FEATURED, HOURS, OFFERS, REVIEWS,
-} from "./data.js?v=r12110725";
+} from "./data.js?v=r12110735";
 
 const local = {
   categories: CATEGORIES,
@@ -67,9 +67,7 @@ function fromApi(payload) {
 export async function loadSite() {
   if (ready) return snapshot;
   try {
-    const res = await fetch(`${API_BASE}/api/public/site`, { headers: { accept: "application/json" } });
-    if (!res.ok) throw new Error(String(res.status));
-    const payload = await res.json();
+    const payload = await loadSiteSnapshot();
     if (!payload || !Array.isArray(payload.menu)) throw new Error("bad payload");
     snapshot = fromApi(payload);
   } catch {

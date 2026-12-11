@@ -1,3 +1,5 @@
+import { api as clientApi, downloadBackup } from "../api-client.js";
+
 /* ==========================================================================
    Admin dashboard — talks to the backend over /api, never to localStorage as
    a database. Every save is a request; every screen reads what the server has.
@@ -125,22 +127,20 @@ function toast(message, kind = "") {
   setTimeout(() => node.remove(), 4200);
 }
 
+/* All requests go through api-client.js, which holds the backend URL and the
+   admin's session token. The dashboard only maps a lost session back to the
+   login screen. */
 async function api(path, { method = "GET", body } = {}) {
-  const res = await fetch(API + path, {
-    method,
-    credentials: "same-origin",
-    headers: body ? { "content-type": "application/json" } : {},
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  let data = null;
-  try { data = await res.json(); } catch { /* empty body */ }
-  if (res.status === 401 && state.user) {
-    state.user = null;
-    renderLogin();
-    throw new Error("signed out");
+  try {
+    return await clientApi(path, { method, body });
+  } catch (error) {
+    if (error?.status === 401 && state.user) {
+      state.user = null;
+      renderLogin();
+      throw new Error("signed out");
+    }
+    throw error;
   }
-  if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
-  return data;
 }
 
 function setLang(lang) {
@@ -406,7 +406,7 @@ async function viewCollection(kind) {
     if (key === "category") { const c = site.categories.find((x) => x.id === row.category_id); return c ? (state.lang === "ar" ? c.ar : c.en) : row.category_id; }
     if (key === "price") return fmtMoney(row.price);
     if (key === "date") return fmtDate(row.date);
-    if (key === "image") return h("img", { class: "thumb", src: `../${row.image}`, alt: "" });
+    if (key === "image") return h("img", { class: "thumb", src: String(row.image || "").startsWith("http") ? row.image : `../${row.image}`, alt: "" });
     if (key === "stars") return "★".repeat(Number(row.stars));
     return row[key];
   };
@@ -569,7 +569,16 @@ async function viewSettings() {
     h("section", { class: "card" },
       h("h3", { class: "card__title" }, t("backup")),
       h("p", { class: "small muted" }, state.lang === "ar" ? "نزّل نسخة JSON فيها كل الجداول." : "Download a JSON dump of every table."),
-      h("div", { class: "row" }, h("a", { class: "btn", href: "/api/admin/backup" }, t("backup")))),
+      h("div", { class: "row" }, h("button", {
+        class: "btn", type: "button",
+        onclick: async (event) => {
+          const button = event.currentTarget;
+          button.disabled = true;
+          try { await downloadBackup(); toast(t("backup"), "ok"); }
+          catch (error) { toast(error.message, "bad"); }
+          finally { button.disabled = false; }
+        },
+      }, t("backup")))),
     h("section", { class: "card" },
       h("h3", { class: "card__title" }, t("changePassword")),
       (() => {
