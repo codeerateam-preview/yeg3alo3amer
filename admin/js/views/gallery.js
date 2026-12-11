@@ -3,11 +3,11 @@
    one with captions and alt text. Visible photos are what the site shows.
    ========================================================================== */
 
-import { h, icon, field, readForm, toast, busy, emptyState, switchField } from "../ui.js?v=r12118300";
-import { t, getLang } from "../i18n.js?v=r12118300";
-import * as api from "../api.js?v=r12118300";
-import { imageField, collectLibrary } from "../upload.js?v=r12118300";
-import { pageHead, confirmDelete, formModal, sectionCard } from "./shared.js?v=r12118300";
+import { h, icon, field, readForm, toast, busy, emptyState, switchField } from "../ui.js?v=r12119000";
+import { t, getLang } from "../i18n.js?v=r12119000";
+import * as api from "../api.js?v=r12119000";
+import { imageField, collectLibrary } from "../upload.js?v=r12119000";
+import { pageHead, confirmDelete, formModal, sectionCard } from "./shared.js?v=r12119000";
 
 export async function renderGallery({ navigate }) {
   const [photos, menu, offers, settings] = await Promise.all([

@@ -732,3 +732,9 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
   .toolbar { padding: 10px 12px; }
   .search { max-width: none; }
 }
+
+/* At phone width the top bar has no room for a title next to five 44px
+   controls, and the page heading is right below it. */
+@media (max-width: 480px) {
+  .topbar__title { display: none; }
+}

@@ -4,12 +4,12 @@
    is invented, and a chart only appears when there are rows behind it.
    ========================================================================== */
 
-import { h, icon, money, fmtDate, fmtDateTime, timeAgo, emptyState } from "../ui.js?v=r12118300";
-import { t, getLang } from "../i18n.js?v=r12118300";
-import * as api from "../api.js?v=r12118300";
-import { isOpenNow, readHours, rangeLabel } from "../hours.js?v=r12118300";
-import { statusBadge, modeSwitch, pageHead, kpi, recordList } from "./shared.js?v=r12118300";
-import { describeAudit } from "../audit.js?v=r12118300";
+import { h, icon, money, fmtDate, fmtDateTime, timeAgo, emptyState } from "../ui.js?v=r12119000";
+import { t, getLang } from "../i18n.js?v=r12119000";
+import * as api from "../api.js?v=r12119000";
+import { isOpenNow, readHours, rangeLabel } from "../hours.js?v=r12119000";
+import { statusBadge, modeSwitch, pageHead, kpi, recordList } from "./shared.js?v=r12119000";
+import { describeAudit } from "../audit.js?v=r12119000";
 
 export { describeAudit };
 

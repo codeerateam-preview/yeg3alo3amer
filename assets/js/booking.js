@@ -4,9 +4,9 @@
    Nothing on this page ever says a table is booked before the restaurant says so.
    ========================================================================== */
 
-import { t, getLang } from "./i18n.js?v=r12118300";
-import { contact, settings, canReserve } from "./store.js?v=r12118300";
-import { submitReservation } from "../../api-client.js?v=r12118300";
+import { t, getLang } from "./i18n.js?v=r12119000";
+import { contact, settings, canReserve } from "./store.js?v=r12119000";
+import { submitReservation } from "../../api-client.js?v=r12119000";
 
 let lastResult = null;
 

@@ -3,10 +3,10 @@
    Loaded from the backend when it answers, otherwise from the bundled content.
    ========================================================================== */
 
-import { loadSiteSnapshot } from "../../api-client.js?v=r12118300";
+import { loadSiteSnapshot } from "../../api-client.js?v=r12119000";
 import {
   CATEGORIES, CONTACT, DISHES, FEATURED, HOURS, OFFERS, REVIEWS,
-} from "./data.js?v=r12118300";
+} from "./data.js?v=r12119000";
 
 const local = {
   categories: CATEGORIES,
