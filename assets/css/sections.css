@@ -418,6 +418,17 @@ html[lang="ar"] .hero__title { line-height: 1.38; }
 }
 
 .review__stars { display: flex; gap: 2px; color: var(--accent); }
+
+/* A rating like 4.5 shows four full stars and a half-filled fifth. */
+.star-half { position: relative; display: inline-flex; }
+.star-half__fill {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 50%;
+  overflow: hidden;
+  display: inline-flex;
+}
 .review__stars .icon { width: 16px; height: 16px; }
 
 .review__text { font-size: var(--step-0); color: var(--text); }

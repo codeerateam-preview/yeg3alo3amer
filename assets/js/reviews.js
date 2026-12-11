@@ -12,8 +12,8 @@
    ?reviews=slow (slow response, shows the loading state for longer).
    ========================================================================== */
 
-import { REVIEWS } from "./data.js?v=r12110400";
-import { getLang, t } from "./i18n.js?v=r12110400";
+import { REVIEWS } from "./data.js?v=r12110500";
+import { getLang, t } from "./i18n.js?v=r12110500";
 
 const PAGE_SIZE = 4;
 const CLAMP_LIMIT = 150;
@@ -94,12 +94,18 @@ function formatDate(iso) {
   }
 }
 
-function starsMarkup(count, label) {
-  const filled = Array.from({ length: 5 }, (_, index) => {
-    const on = index < count;
-    return `<svg class="icon" aria-hidden="true" style="opacity:${on ? 1 : 0.28}"><use href="#i-star"></use></svg>`;
+/** Five stars for a value that may land between two of them. */
+function starsMarkup(value, label) {
+  const star = (opacity) => `<svg class="icon" aria-hidden="true" style="opacity:${opacity}"><use href="#i-star"></use></svg>`;
+  const marks = Array.from({ length: 5 }, (_, index) => {
+    const rest = value - index;
+    if (rest >= 0.75) return star(1);
+    if (rest >= 0.25) {
+      return `<span class="star-half">${star(0.28)}<span class="star-half__fill">${star(1)}</span></span>`;
+    }
+    return star(0.28);
   }).join("");
-  return `<span class="review__stars" role="img" aria-label="${label}">${filled}</span>`;
+  return `<span class="review__stars" role="img" aria-label="${label}">${marks}</span>`;
 }
 
 function escapeHtml(value) {
@@ -118,7 +124,7 @@ function summaryMarkup(stats) {
     <div class="reviews-score">
       <span class="reviews-score__value">${stats.average}</span>
       <span class="reviews-score__meta">
-        ${starsMarkup(Math.round(stats.average), label)}
+        ${starsMarkup(stats.average, label)}
         <span class="reviews-score__count">${escapeHtml(countLabel(stats.count))}</span>
       </span>
     </div>
