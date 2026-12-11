@@ -3,10 +3,10 @@
    is published here; the average on the site is computed from published rows.
    ========================================================================== */
 
-import { h, icon, field, readForm, toast, busy, emptyState, debounce } from "../ui.js?v=r12119000";
-import { t, getLang } from "../i18n.js?v=r12119000";
-import * as api from "../api.js?v=r12119000";
-import { pageHead, dataTable, toolbar, filterSelect, confirmDelete, formModal } from "./shared.js?v=r12119000";
+import { h, icon, field, readForm, toast, busy, emptyState, debounce } from "../ui.js?v=r12120400";
+import { t, getLang } from "../i18n.js?v=r12120400";
+import * as api from "../api.js?v=r12120400";
+import { pageHead, dataTable, toolbar, filterSelect, confirmDelete, formModal } from "./shared.js?v=r12120400";
 
 const ui = { query: "", state: "all" };
 

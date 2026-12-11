@@ -5,9 +5,9 @@
    so, and nothing here claims the restaurant accepted anything.
    ========================================================================== */
 
-import { t, getLang } from "./i18n.js?v=r12119000";
-import { contact, settings, canOrder } from "./store.js?v=r12119000";
-import { submitOrder } from "../../api-client.js?v=r12119000";
+import { t, getLang } from "./i18n.js?v=r12120400";
+import { contact, settings, canOrder } from "./store.js?v=r12120400";
+import { submitOrder } from "../../api-client.js?v=r12120400";
 
 const STORAGE_KEY = "y3a-cart";
 const state = { items: [], open: false };

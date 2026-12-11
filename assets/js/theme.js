@@ -4,7 +4,7 @@
    never flashes the wrong theme; this module only handles toggling.
    ========================================================================== */
 
-import { t } from "./i18n.js?v=r12119000";
+import { t } from "./i18n.js?v=r12120400";
 
 const STORAGE_KEY = "y3a-theme";
 

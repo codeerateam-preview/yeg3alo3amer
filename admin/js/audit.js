@@ -7,7 +7,7 @@
    outlives the page so a dish deleted later can still be named.
    ========================================================================== */
 
-import { t, getLang } from "./i18n.js?v=r12119000";
+import { t, getLang } from "./i18n.js?v=r12120400";
 
 const STORE = "y3a-admin-names";
 const LIMIT = 600;
@@ -92,8 +92,10 @@ export function knownNames() {
   return new Map(Object.entries(read()));
 }
 
-/** One row of the change log, in the words of the interface. */
-export function describeAudit(row, names = null) {
+/** One row of the change log, in the words of the interface.
+ *  `action: false` leaves the verb out, for the screens that already show it
+ *  in a badge of their own. */
+export function describeAudit(row, names = null, { action = true } = {}) {
   const label = actionLabel(row.action);
   const raw = String(row.detail || "");
   const parts = raw.includes(" -> ") ? raw.split(" -> ").slice(-2) : [raw, ""];
@@ -105,5 +107,7 @@ export function describeAudit(row, names = null) {
   if (name) bits.push(name);
   else if (id) bits.push(`#${id.replace(/^[a-z]+_/, "").slice(-6).toUpperCase()}`);
   if (status) bits.push(t(status) || status);
-  return bits.length ? `${label} — ${bits.join(" · ")}` : label;
+  const detail = bits.join(" · ");
+  if (!action) return detail;
+  return detail ? `${label} — ${detail}` : label;
 }

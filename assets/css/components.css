@@ -393,38 +393,44 @@
 }
 
 /* ---------- Dish / menu row ---------- */
+/* A row is name | price, and only takes a photo column when the dish has a
+   photo. Nothing is reserved for dishes without one. */
 .dish-row {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.3rem 0.9rem;
   padding: 1rem 0;
   border-bottom: 1px dashed var(--border-strong);
   align-items: start;
 }
 
+.dish-row--photo { grid-template-columns: auto minmax(0, 1fr) auto; }
+
 .dish-row:last-child { border-bottom: 0; }
 
-/* Photo slot: the picture uploaded in the dashboard, or a quiet tile so the
-   rows line up when some dishes have one and some do not. */
+/* Photo slot: the picture uploaded in the dashboard, cropped square with the
+   tile's own radius so no corner pokes out of the frame. */
 .dish-row__thumb {
   grid-column: 1;
   grid-row: 1 / span 2;
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--bg-soft);
   border: 1px solid var(--border);
-  display: grid;
-  place-items: center;
-  color: var(--text-muted);
 }
 
-.dish-row__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.dish-row__thumb .icon { width: 20px; height: 20px; opacity: 0.55; }
+.dish-row__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
 
 .dish-row__name {
-  grid-column: 2;
+  grid-column: 1;
   font-family: var(--font-display);
   font-size: var(--step-1);
   font-weight: 700;
@@ -435,7 +441,7 @@
 }
 
 .dish-row__price {
-  grid-column: 3;
+  grid-column: 2;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--step-1);
@@ -444,11 +450,16 @@
 }
 
 .dish-row__desc {
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
   color: var(--text-muted);
   font-size: var(--step--1);
   max-width: 58ch;
 }
+
+.dish-row--photo .dish-row__name { grid-column: 2; }
+.dish-row--photo .dish-row__price { grid-column: 3; }
+.dish-row--photo .dish-row__desc,
+.dish-row--photo .dish-row__action { grid-column: 2 / -1; }
 
 .menu-grid {
   display: grid;
@@ -523,7 +534,7 @@
    the secondary line, then the language switch, then the theme toggle. Both
    live in the drawer at these widths. */
 @media (max-width: 560px) {
-  .dish-row__thumb { width: 48px; height: 48px; border-radius: 10px; }
+  .dish-row__thumb { width: 48px; height: 48px; border-radius: 11px; }
   .header-inner { gap: 0.6rem; }
   .brand { gap: 0.5rem; }
   .brand-tag { display: none; }
@@ -595,7 +606,7 @@
 }
 
 .dish-row__action {
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
   justify-self: start;
   margin-block-start: 0.5rem;
   padding: 0.35rem 0.9rem;

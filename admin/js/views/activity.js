@@ -4,11 +4,11 @@
    fact, not a guess.
    ========================================================================== */
 
-import { h, icon, fmtDateTime, emptyState, toast, busy } from "../ui.js?v=r12119000";
-import { t, getLang } from "../i18n.js?v=r12119000";
-import * as api from "../api.js?v=r12119000";
-import { pageHead, dataTable, toolbar, filterSelect } from "./shared.js?v=r12119000";
-import { describeAudit, actionLabel, tableLabel, knownNames } from "../audit.js?v=r12119000";
+import { h, icon, fmtDateTime, emptyState, toast, busy } from "../ui.js?v=r12120400";
+import { t, getLang } from "../i18n.js?v=r12120400";
+import * as api from "../api.js?v=r12120400";
+import { pageHead, dataTable, toolbar, filterSelect } from "./shared.js?v=r12120400";
+import { describeAudit, actionLabel, tableLabel, knownNames } from "../audit.js?v=r12120400";
 
 const ACTIONS = [
   "menu_items", "menu_categories", "offers", "reviews", "gallery", "orders", "reservations", "site_settings",
@@ -54,11 +54,11 @@ export async function renderActivity({ navigate }) {
               h("span", { class: "cell-title" }, fmtDateTime(row.ts, getLang())),
               h("span", { class: "cell-sub" }, row.actor_email || row.actor || "—")) },
           { label: t("action"), render: (row) => h("span", { class: "badge badge--gold" }, actionLabel(row.action)) },
-          { label: t("detail"), render: (row) => h("span", { class: "cell-sub cell-truncate" }, describeAudit(row, names)) },
+          { label: t("detail"), render: (row) => h("span", { class: "cell-sub cell-truncate" }, describeAudit(row, names, { action: false })) },
         ],
         rows: list,
         card: (row) => ({
-          title: describeAudit(row, names),
+          title: describeAudit(row, names, { action: false }),
           meta: [{ icon: "clock", text: fmtDateTime(row.ts, getLang()) }, { icon: "user", text: row.actor_email || row.actor || "—" }],
           badge: h("span", { class: "badge badge--gold" }, actionLabel(row.action)),
         }),

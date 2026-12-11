@@ -3,11 +3,11 @@
    booking stands. Opening one shows the phone, the note and the change log.
    ========================================================================== */
 
-import { h, icon, fmtDate, fmtDateTime, toast, emptyState, debounce, openLayer } from "../ui.js?v=r12119000";
-import { t, getLang } from "../i18n.js?v=r12119000";
-import * as api from "../api.js?v=r12119000";
-import { pageHead, dataTable, toolbar, filterSelect, confirmDelete, statusBadge } from "./shared.js?v=r12119000";
-import { describeAudit } from "./overview.js?v=r12119000";
+import { h, icon, fmtDate, fmtDateTime, toast, emptyState, debounce, openLayer } from "../ui.js?v=r12120400";
+import { t, getLang } from "../i18n.js?v=r12120400";
+import * as api from "../api.js?v=r12120400";
+import { pageHead, dataTable, toolbar, filterSelect, confirmDelete, statusBadge } from "./shared.js?v=r12120400";
+import { describeAudit } from "./overview.js?v=r12120400";
 
 const STATUSES = ["pending", "confirmed", "seated", "cancelled"];
 const ui = { query: "", status: "all" };

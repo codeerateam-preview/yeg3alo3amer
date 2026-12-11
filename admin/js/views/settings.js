@@ -3,12 +3,12 @@
    owner actually thinks in. Each section saves on its own and says so.
    ========================================================================== */
 
-import { h, icon, field, toast, busy, emptyState } from "../ui.js?v=r12119000";
-import { t, getLang } from "../i18n.js?v=r12119000";
-import * as api from "../api.js?v=r12119000";
-import { imageField } from "../upload.js?v=r12119000";
-import { readHours, rangeLabel } from "../hours.js?v=r12119000";
-import { pageHead, sectionCard } from "./shared.js?v=r12119000";
+import { h, icon, field, toast, busy, emptyState } from "../ui.js?v=r12120400";
+import { t, getLang } from "../i18n.js?v=r12120400";
+import * as api from "../api.js?v=r12120400";
+import { imageField } from "../upload.js?v=r12120400";
+import { readHours, rangeLabel } from "../hours.js?v=r12120400";
+import { pageHead, sectionCard } from "./shared.js?v=r12120400";
 
 const TABS = [
   { id: "general", label: "settingsGeneral", icon: "settings" },
