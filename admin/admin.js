@@ -509,10 +509,15 @@ async function viewSettings() {
   const group = (title, fields) => h("section", { class: "card" }, h("h3", { class: "card__title" }, title), h("div", { class: "form-grid" }, ...fields));
 
   const textField = (obj, key, label, opts = {}) => h("label", { class: `field${opts.wide ? " wide" : ""}` }, h("span", {}, t(label)),
-    h("input", {
-      type: opts.type || "text", value: obj[key] ?? "", dir: opts.ltr ? "ltr" : null,
-      oninput: (e) => { obj[key] = opts.type === "number" ? Number(e.target.value) : e.target.value; },
-    }));
+    opts.type === "textarea"
+      ? h("textarea", {
+          rows: 3, dir: opts.ltr ? "ltr" : null,
+          oninput: (e) => { obj[key] = e.target.value; },
+        }, obj[key] ?? "")
+      : h("input", {
+          type: opts.type || "text", value: obj[key] ?? "", dir: opts.ltr ? "ltr" : null,
+          oninput: (e) => { obj[key] = opts.type === "number" ? Number(e.target.value) : e.target.value; },
+        }));
 
   const withSave = (groupKey, section) => { section.append(saveBtn(groupKey)); return section; };
 
