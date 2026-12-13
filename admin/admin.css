@@ -256,6 +256,10 @@ html[dir="ltr"] .nav-item[aria-current="page"]::before { border-radius: 3px 0 0 
      Arabic: it leaves the screen to the right, and to the left in English. */
   html[dir="rtl"] .sidebar { transform: translateX(calc(100% + 8px)); }
   .sidebar.is-open { transform: translateX(0); }
+  /* The RTL rule above is more specific than .sidebar.is-open on its own, so
+     the open state needs the same weight or the drawer stays off screen in
+     Arabic — which is the default language of this dashboard. */
+  html[dir="rtl"] .sidebar.is-open { transform: translateX(0); }
   .topbar__title { font-size: 16px; }
 }
 
@@ -308,6 +312,7 @@ html[dir="ltr"] .nav-item[aria-current="page"]::before { border-radius: 3px 0 0 
 
 /* ---------- form controls ---------- */
 .field { display: grid; gap: 6px; min-width: 0; }
+.field > .badge { justify-self: start; }
 .field > .label { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
 .field > .label .req { color: var(--bad); }
 .field > .hint { font-size: 11.5px; color: var(--muted); }
@@ -459,6 +464,12 @@ html[dir="rtl"] .switch input:checked + .switch__track::after { transform: trans
 .toolbar__count { font-size: 12.5px; color: var(--muted); margin-inline-start: auto; white-space: nowrap; }
 .filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .filters select { min-height: 38px; font-size: 13px; padding-block: 4px; max-width: 200px; }
+.filter-field { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.filter-field__label { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* A finger needs 44px even where a mouse does not. */
+@media (pointer: coarse) {
+  .btn--sm, .chip, .filters select, .tabs button { min-height: 44px; }
+}
 
 /* ---------- data table ---------- */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -539,7 +550,7 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
 /* ---------- chart ---------- */
 .chart { display: grid; gap: 8px; }
 .chart__bars { display: flex; align-items: flex-end; gap: 6px; height: 132px; padding-top: 8px; }
-.chart__bar { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-width: 0; }
+.chart__bar { flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-width: 0; }
 .chart__bar span {
   display: block; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--gold-400), var(--gold-600));
   min-height: 3px; transition: height 400ms var(--ease), filter var(--dur) var(--ease);
@@ -686,6 +697,7 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
 .form-section__title { font-size: 15px; }
 .form-section__sub { font-size: 12.5px; color: var(--muted); }
 .divider { height: 1px; background: var(--line); margin: 4px 0; }
+.field a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; }
 .inline-note { display: flex; gap: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--info-soft); color: var(--info); font-size: 12.5px; }
 .inline-note .ico { width: 16px; height: 16px; margin-top: 2px; }
 .inline-note--warn { background: var(--warn-soft); color: var(--warn); }
@@ -719,7 +731,12 @@ html[dir="rtl"] .skeleton::after { animation-direction: reverse; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .center { text-align: center; }
 .hidden-sm { display: initial; }
-@media (max-width: 760px) { .hidden-sm { display: none !important; } }
+@media (max-width: 760px) {
+  .hidden-sm { display: none !important; }
+  /* Eight tabs scroll sideways inside 350px, so five of them are invisible
+     with nothing on screen saying they exist. Wrapping shows all of them. */
+  .tabs { flex-wrap: wrap; overflow-x: visible; }
+}
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .busy-veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--surface) 55%, transparent); display: grid; place-items: center; border-radius: inherit; z-index: 2; }
 .spinner { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--line-strong); border-top-color: var(--gold); animation: spin 800ms linear infinite; }
