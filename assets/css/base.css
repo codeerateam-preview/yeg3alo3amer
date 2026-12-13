@@ -6,6 +6,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+/* The `hidden` attribute has to win over a component's own display value, or a
+   control the script hides (the cart while ordering is closed, a count badge
+   with nothing to count) stays on screen and reads as a dead button. */
+[hidden] { display: none !important; }
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
