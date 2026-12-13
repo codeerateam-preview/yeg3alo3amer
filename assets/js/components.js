@@ -37,7 +37,7 @@ function renderFeatured() {
     article.style.setProperty("--reveal-delay", `${index * 70}ms`);
     article.innerHTML = `
       <div class="card__media">
-        <img src="${entry.image}" alt="${pick(entry, "altAr", "altEn")}" width="1000" height="750" loading="lazy" decoding="async">
+        <img src="${dish.image || entry.image}" alt="${pick(entry, "altAr", "altEn")}" width="1000" height="750" loading="lazy" decoding="async">
       </div>
       <div class="card__body">
         <h3 class="card__title">
