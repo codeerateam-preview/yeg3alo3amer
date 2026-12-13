@@ -389,11 +389,23 @@ const DICT = {
 
 const LANGS = ["ar", "en"];
 
-let currentLang = "ar";
+/* One language per page, not one per module instance. Other modules import
+   this file with different ?v= stamps, which the browser loads as separate
+   instances: a language held in a local variable would be switched in the
+   header and stay Arabic in the menu, because the menu reads its own copy.
+   The live value lives on window so every instance sees the same one. */
+const SHARED_LANG = "__y3aLang";
+
+const sharedLang = () => {
+  const value = typeof window === "undefined" ? null : window[SHARED_LANG];
+  return LANGS.includes(value) ? value : null;
+};
+
+let currentLang = sharedLang() || "ar";
 const listeners = new Set();
 
 export function getLang() {
-  return currentLang;
+  return sharedLang() || currentLang;
 }
 
 /* Times and the phone number live in data.js. Copy refers to them by token so
@@ -419,7 +431,7 @@ const CLOCK = {
 };
 
 function copyTokens() {
-  const clock = CLOCK[currentLang] ?? CLOCK.ar;
+  const clock = CLOCK[getLang()] ?? CLOCK.ar;
   return {
     open: clock(HOURS.weekdays.open),
     close: clock(HOURS.weekdays.close),
@@ -430,7 +442,7 @@ function copyTokens() {
 }
 
 export function t(key) {
-  const text = DICT[currentLang][key] ?? DICT.ar[key] ?? key;
+  const text = DICT[getLang()][key] ?? DICT.ar[key] ?? key;
   if (!text.includes("{")) return text;
   const tokens = copyTokens();
   return text.replace(/\{(\w+)\}/g, (match, name) => tokens[name] ?? match);
@@ -473,6 +485,7 @@ function applyDocumentMeta(lang) {
 
 function setLang(lang, { persist = true, notify = true } = {}) {
   currentLang = LANGS.includes(lang) ? lang : "ar";
+  if (typeof window !== "undefined") window[SHARED_LANG] = currentLang;
   const root = document.documentElement;
   root.lang = currentLang;
   root.dir = currentLang === "ar" ? "rtl" : "ltr";
