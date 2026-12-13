@@ -61,7 +61,7 @@ const S = {
 
     detail: "التفاصيل", history: "سجل التغييرات", updateStatus: "تحديث الحالة",
     orderNo: "رقم الطلب", resNo: "رقم الحجز", customer: "العميل", createdAt: "تاريخ الإنشاء",
-    newOrder: "جديد", confirmed: "مؤكد", preparing: "بيتجهز", done: "تم", cancelled: "ملغي",
+    new: "جديد", newOrder: "جديد", confirmed: "مؤكد", preparing: "بيتجهز", done: "تم", cancelled: "ملغي",
     pending: "منتظر", seated: "قاعد", approve: "موافقة", reject: "رفض", publish: "نشر", unpublish: "إلغاء النشر",
     hide: "إخفاء", show: "إظهار", duplicate: "نسخ",
 
@@ -154,7 +154,7 @@ const S = {
 
     detail: "Details", history: "Change history", updateStatus: "Update status",
     orderNo: "Order", resNo: "Booking", customer: "Customer", createdAt: "Created",
-    newOrder: "New", confirmed: "Confirmed", preparing: "Preparing", done: "Done", cancelled: "Cancelled",
+    new: "New", newOrder: "New", confirmed: "Confirmed", preparing: "Preparing", done: "Done", cancelled: "Cancelled",
     pending: "Pending", seated: "Seated", approve: "Approve", reject: "Reject", publish: "Publish", unpublish: "Unpublish",
     hide: "Hide", show: "Show", duplicate: "Duplicate",
 
