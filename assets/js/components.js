@@ -47,7 +47,23 @@ function renderFeatured() {
         <p class="card__text">${pick(dish, "descAr", "descEn")}</p>
       </div>
     `;
+    revealWhenReady(article);
     grid.appendChild(article);
+  });
+}
+
+/* A photo that is still arriving paints in pieces, and a half-painted picture
+   inside a fixed frame reads as a picture that does not fill its frame. So a
+   photo that is not ready yet is held invisible over the tile's sheen, and
+   fades in whole. Anything already cached is shown at once, and a photo that
+   fails to load is never left hidden. */
+function revealWhenReady(scope) {
+  scope.querySelectorAll("img").forEach((img) => {
+    const show = () => img.classList.remove("is-loading");
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add("is-loading");
+    img.addEventListener("load", show, { once: true });
+    img.addEventListener("error", show, { once: true });
   });
 }
 
