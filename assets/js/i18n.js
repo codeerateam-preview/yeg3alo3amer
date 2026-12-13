@@ -48,7 +48,9 @@ const DICT = {
     "cart.qty": "الكمية",
     "cart.remove": "حذف الصنف",
     "cart.notConfirmed": "الطلب مش متسجل عند المطعم غير لما تبعت الرسالة ويأكدها. زر الإرسال بيفتح واتساب بس.",
-    "dish.add": "أضف للطلب",
+    /* The row button sits beside the dish description, so it carries a short
+       label: the row already says what the dish is. */
+    "dish.add": "أضف",
     "dish.reserve": "احجز طاولة",
     "offer.add": "أضف العرض للطلب",
     "nav.booking": "الحجز",
@@ -238,7 +240,7 @@ const DICT = {
     "cart.qty": "Quantity",
     "cart.remove": "Remove item",
     "cart.notConfirmed": "The restaurant has not received anything until you send the message and they confirm it. The button only opens WhatsApp.",
-    "dish.add": "Add to order",
+    "dish.add": "Add",
     "dish.reserve": "Book a table",
     "offer.add": "Add this offer",
     "nav.booking": "Book a table",
