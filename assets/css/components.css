@@ -421,6 +421,12 @@
   overflow: hidden;
   background: var(--bg-soft);
   border: 1px solid var(--border);
+  /* The photo comes over the network. Until it paints, the tile is a slow
+     sheen rather than a flat empty box, which reads as "still loading" and not
+     as "this dish has no photo". The picture covers the sheen when it lands. */
+  background-image: linear-gradient(100deg, var(--bg-soft) 20%, var(--accent-soft) 50%, var(--bg-soft) 80%);
+  background-size: 220% 100%;
+  animation: tileSheen 1.5s linear infinite;
 }
 
 .dish-row__thumb img {
@@ -493,7 +499,14 @@
 
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
 
-.card__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
+.card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-soft);
+  background-image: linear-gradient(100deg, var(--bg-soft) 20%, var(--accent-soft) 50%, var(--bg-soft) 80%);
+  background-size: 220% 100%;
+  animation: tileSheen 1.5s linear infinite;
+}
 
 .card__media img {
   width: 100%;
@@ -705,4 +718,15 @@
 html[data-theme="dark"] .booking-error { color: #f0a58c; }
 @media (max-width: 520px) {
   .cart__panel { width: 100%; }
+}
+
+/* The sheen that fills a photo tile while its picture is still loading. */
+@keyframes tileSheen {
+  from { background-position: 140% 0; }
+  to { background-position: -40% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dish-row__thumb,
+  .card__media { animation: none; }
 }
