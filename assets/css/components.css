@@ -469,8 +469,18 @@
 
 .dish-row--photo .dish-row__name { grid-column: 2; }
 .dish-row--photo .dish-row__price { grid-column: 3; }
-.dish-row--photo .dish-row__desc,
-.dish-row--photo .dish-row__action { grid-column: 2 / -1; }
+/* The button rides beside the description instead of taking a line of its own,
+   which shortens every row by a whole control on a phone. The description
+   keeps the width it needs; the button sits in the price's column, so it lines
+   up under the price on the same edge. */
+.dish-row--photo .dish-row__desc { grid-column: 2; grid-row: 2; }
+.dish-row--photo .dish-row__action {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: center;
+  margin-block-start: 0;
+  padding-inline: 0.85rem;
+}
 
 .menu-grid {
   display: grid;
