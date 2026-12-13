@@ -415,9 +415,12 @@
 .dish-row__thumb {
   grid-column: 1;
   grid-row: 1 / span 2;
-  width: 68px;
-  height: 68px;
-  border-radius: 14px;
+  /* The menu is a list with pictures, not a wall of photo cards: the picture is
+     big enough to recognise the dish at a glance and to leave the name and the
+     price as the loudest things in the row. */
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
   overflow: hidden;
   background: var(--bg-soft);
   border: 1px solid var(--border);
@@ -549,7 +552,7 @@
    the secondary line, then the language switch, then the theme toggle. Both
    live in the drawer at these widths. */
 @media (max-width: 560px) {
-  .dish-row__thumb { width: 48px; height: 48px; border-radius: 11px; }
+  .dish-row__thumb { width: 60px; height: 60px; border-radius: 13px; }
   .header-inner { gap: 0.6rem; }
   .brand { gap: 0.5rem; }
   .brand-tag { display: none; }
