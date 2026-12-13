@@ -40,6 +40,13 @@ function dishRow(dish) {
     img.height = 68;
     img.loading = "lazy";
     img.decoding = "async";
+    /* The photo fades in whole, over the tile's sheen, instead of painting in
+       strips as it arrives. */
+    if (!(img.complete && img.naturalWidth)) {
+      img.classList.add("is-loading");
+      img.addEventListener("load", () => img.classList.remove("is-loading"), { once: true });
+      img.addEventListener("error", () => img.classList.remove("is-loading"), { once: true });
+    }
     thumb.append(img);
     row.append(thumb);
   }
