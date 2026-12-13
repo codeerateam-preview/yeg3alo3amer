@@ -30,7 +30,9 @@ export function initFloats() {
   let settle = 0;
 
   const check = () => {
-    const boxes = [...document.querySelectorAll("[data-fab-avoid]")]
+    // Menu rows too: an "add" button sits in the same corner the order pill
+    // lives in, and a tap meant for the dish must never land on WhatsApp.
+    const boxes = [...document.querySelectorAll("[data-fab-avoid], .dish-row")]
       .map((el) => el.getBoundingClientRect())
       .filter((rect) => rect.width > 0 && rect.height > 0);
 
