@@ -5,8 +5,8 @@
 import { CONTACT } from "./data.js?v=r12121530";
 import { initLang, onChange, t } from "./i18n.js?v=r12121530";
 import { initTheme, refreshThemeLabel } from "./theme.js?v=r12121530";
-import { renderMenu } from "./menu.js?v=r12121530";
-import { refreshHoursStatus, renderComponents } from "./components.js?v=r12121550";
+import { renderMenu } from "./menu.js?v=r12121560";
+import { refreshHoursStatus, renderComponents } from "./components.js?v=r12121560";
 import { initHeader, initMobileNav, initActiveSection, initBackToTop, refreshNavLabel } from "./nav.js?v=r12121530";
 import { initReveal } from "./reveal.js?v=r12121530";
 import { initFloats } from "./floats.js?v=r12121530";
