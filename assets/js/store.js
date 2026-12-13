@@ -31,8 +31,20 @@ const local = {
   source: "bundled",
 };
 
-let snapshot = local;
-let ready = false;
+/* One snapshot per page, not one per module instance. Modules import this file
+   with different ?v= stamps, which the browser loads as separate module
+   instances: a snapshot held in a local variable would be filled by main.js
+   and left empty in the copy the menu reads, so the page would keep showing the
+   bundled demo data after the dashboard changed anything. The shared value
+   lives on window so every instance sees the same snapshot. */
+const SHARED = "__y3aSnapshot";
+const SHARED_READY = "__y3aReady";
+
+const shared = () => (typeof window === "undefined" ? null : window[SHARED] || null);
+const current = () => shared() || snapshot;
+
+let snapshot = shared() || local;
+let ready = typeof window !== "undefined" && Boolean(window[SHARED_READY]);
 
 /** Map the API shape onto the shape the renderers already speak. */
 function fromApi(payload) {
@@ -74,18 +86,22 @@ export async function loadSite() {
     snapshot = local;
   }
   ready = true;
+  if (typeof window !== "undefined") {
+    window[SHARED] = snapshot;
+    window[SHARED_READY] = true;
+  }
   return snapshot;
 }
 
-export const site = () => snapshot;
-export const settings = () => snapshot.settings;
-export const categories = () => snapshot.categories;
-export const menu = () => snapshot.menu;
-export const offers = () => snapshot.offers;
-export const reviews = () => snapshot.reviews;
-export const gallery = () => snapshot.gallery;
-export const usingApi = () => snapshot.source === "api";
-export const contact = () => snapshot.settings.contact;
-export const orderMode = () => snapshot.settings.ordering.mode || "both";
+export const site = () => current();
+export const settings = () => current().settings;
+export const categories = () => current().categories;
+export const menu = () => current().menu;
+export const offers = () => current().offers;
+export const reviews = () => current().reviews;
+export const gallery = () => current().gallery;
+export const usingApi = () => current().source === "api";
+export const contact = () => current().settings.contact;
+export const orderMode = () => current().settings.ordering.mode || "both";
 export const canOrder = () => orderMode() !== "reserve";
 export const canReserve = () => orderMode() !== "order";
