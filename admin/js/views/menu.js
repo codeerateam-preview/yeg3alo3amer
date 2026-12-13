@@ -87,12 +87,12 @@ export async function renderMenu({ navigate }) {
       placeholder: getLang() === "en" ? "Search dishes…" : "ابحث في الأصناف…",
       onSearch: debounce((value) => { ui.query = value; paint(); }, 200),
       filters: [
-        filterSelect({
+        h("label", { class: "filter-field" }, h("span", { class: "filter-field__label" }, t("category")), filterSelect({
           value: ui.category, label: t("category"),
           options: [{ value: "all", label: t("all") }, ...categories.map((category) => ({ value: category.id, label: getLang() === "ar" ? category.ar : category.en }))],
           onChange: (value) => { ui.category = value; paint(); },
-        }),
-        filterSelect({
+        })),
+        h("label", { class: "filter-field" }, h("span", { class: "filter-field__label" }, t("status")), filterSelect({
           value: ui.state, label: t("status"),
           options: [
             { value: "all", label: t("all") },
@@ -101,7 +101,7 @@ export async function renderMenu({ navigate }) {
             { value: "hidden", label: t("hidden") },
           ],
           onChange: (value) => { ui.state = value; paint(); },
-        }),
+        })),
       ],
       count: getLang() === "en" ? `${rows.length} of ${items.length}` : `${rows.length} من ${items.length}`,
     });
