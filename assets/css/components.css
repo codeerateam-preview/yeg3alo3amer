@@ -726,7 +726,20 @@ html[data-theme="dark"] .booking-error { color: #f0a58c; }
   to { background-position: -40% 0; }
 }
 
+/* A photo held back until it is fully decoded, then faded in. See
+   revealWhenReady in components.js. */
+.dish-row__thumb img,
+.card__media img,
+.offer__media img { transition: opacity 320ms ease; }
+.dish-row__thumb img.is-loading,
+.card__media img.is-loading,
+.offer__media img.is-loading { opacity: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   .dish-row__thumb,
-  .card__media { animation: none; }
+  .card__media,
+  .offer__media { animation: none; }
+  .dish-row__thumb img,
+  .card__media img,
+  .offer__media img { transition: none; }
 }
