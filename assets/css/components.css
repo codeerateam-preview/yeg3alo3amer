@@ -186,7 +186,9 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
+  min-width: 44px;
   padding: 0 0.4rem;
   font-size: var(--step--1);
   font-weight: 600;
@@ -259,11 +261,11 @@
   border-bottom: 1px solid var(--border);
 }
 
-.mobile-nav ul { display: grid; gap: 0.25rem; padding-block: var(--space-5); align-content: start; }
+.mobile-nav ul { display: grid; gap: 0.25rem; padding-block: var(--space-4); align-content: start; }
 
 .mobile-nav a {
   display: block;
-  padding: 0.9rem 0.25rem;
+  padding: 0.78rem 0.25rem;
   font-family: var(--font-display);
   font-size: var(--step-2);
   font-weight: 700;
@@ -609,8 +611,8 @@
   grid-column: 1 / -1;
   justify-self: start;
   margin-block-start: 0.5rem;
-  padding: 0.35rem 0.9rem;
-  min-height: 36px;
+  padding: 0.5rem 1rem;
+  min-height: 44px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   background: transparent;
